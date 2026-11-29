@@ -240,6 +240,48 @@ check(runCampaign(origin + "/?analytics_test=1", true).cta.searchParams.get("utm
 check(runCampaign("https://preview.otlfrosta-web.pages.dev/").cta.searchParams.get("utm_source") === "internal_test",
   "Preview clicks are always internal tests");
 
+// GitHub stars are a public, optional enhancement of the static repository link.
+const githubSource = read("github-stars.js");
+const githubApi = "https://api.github.com/repos/OTLFrostA/gemini-exporter";
+const githubCacheKey = "gemini-exporter:github-stars:v1";
+check(headers.match(/connect-src ([^;]+)/)?.[1].split(/\s+/).includes("https://api.github.com"), "CSP must permit the public GitHub API");
+for (const file of htmlFiles) {
+  const html = readFileSync(file, "utf8");
+  check(html.includes('href="https://github.com/OTLFrostA/gemini-exporter"') && html.includes("data-github-stars hidden") && html.includes("/github-stars.js?v=1"), "GitHub link and star enhancement missing: " + relative(siteRoot, file));
+}
+async function runGithubStars({ cached = null, count = 12, ok = true, blocked = false, fail = false } = {}) {
+  const label = { textContent: "" };
+  const badge = { hidden: true, querySelector() { return label; } };
+  let calls = 0;
+  let saved = null;
+  await runInNewContext(githubSource, {
+    document: { querySelector() { return badge; } },
+    window: { localStorage: {
+      getItem(key) { if (blocked) throw Error("blocked"); check(key === githubCacheKey, "Unexpected cache key"); return cached; },
+      setItem(key, value) { if (blocked) throw Error("blocked"); check(key === githubCacheKey, "Unexpected cache key"); saved = JSON.parse(value); },
+    } },
+    fetch: async (url, options) => {
+      calls++;
+      check(url === githubApi && options.credentials === "omit" && options.referrerPolicy === "no-referrer", "GitHub fetch must be unauthenticated and omit referrer");
+      if (fail) throw Error("offline");
+      return { ok, json: async () => ({ stargazers_count: count }) };
+    },
+  });
+  return { label, badge, calls, saved };
+}
+const freshStars = await runGithubStars();
+check(freshStars.label.textContent === "12" && !freshStars.badge.hidden && freshStars.calls === 1 && freshStars.saved?.count === 12, "Fresh GitHub star count must render and cache");
+const cachedStars = await runGithubStars({ cached: JSON.stringify({ count: 1234, fetchedAt: Date.now() }) });
+check(cachedStars.label.textContent === "1,234" && !cachedStars.badge.hidden && cachedStars.calls === 0, "Fresh cached GitHub count must avoid a request");
+const expiredStars = await runGithubStars({ cached: JSON.stringify({ count: 3, fetchedAt: Date.now() - 3600001 }) });
+check(expiredStars.calls === 1 && expiredStars.label.textContent === "12", "Expired cache must refresh");
+const zeroStars = await runGithubStars({ count: 0, blocked: true });
+check(zeroStars.label.textContent === "0" && !zeroStars.badge.hidden, "Zero stars and blocked storage must work");
+for (const options of [{ ok: false }, { fail: true }, { count: -1 }, { count: "12" }, { count: 1.5 }]) {
+  const failure = await runGithubStars(options);
+  check(failure.badge.hidden && failure.saved === null, "GitHub failures and invalid counts must preserve the link without a fake count");
+}
+
 if (errors.length) {
   for (const error of errors) console.error("FAIL " + error);
   console.error("Site validation failed: " + errors.length + " error(s)");
