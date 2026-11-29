@@ -147,6 +147,8 @@ for (const [file, route] of [
   ["examples.html", "/examples"],
   ["guides.html", "/guides"],
   ["changelog.html", "/changelog"],
+  ["blog.html", "/blog"],
+  ["blog/from-gemini-history-to-local-files.html", "/blog/from-gemini-history-to-local-files"],
   ["privacy.html", "/privacy"],
   ["website-privacy.html", "/website-privacy"],
 ]) {
@@ -185,11 +187,13 @@ for (const header of ["Content-Security-Policy:", "X-Content-Type-Options: nosni
 
 check(read("index.html").match(/data-store-cta/g)?.length >= 3, "Expected navigation, hero, and closing store CTAs");
 const homepage = read("index.html");
-check(homepage.includes("/demo/workbench.png") && homepage.includes("/demo/popup.png"), "Homepage requires real fixture screenshots");
+check(homepage.includes("/demo/workbench.png") && homepage.includes("/demo/popup.png"), "Product pages require real fixture screenshots");
 check(homepage.includes("/demo/pdf-preview.png"), "Homepage requires an actual rendered PDF preview");
 check(read("styles.css").includes("color-scheme:light"), "Shared CSS must use a light color scheme");
-for (const id of ["tour-quick","tour-bulk","tour-live","use-cases","features","live-save","how-it-works","faq"]) check(homepage.includes('id="' + id + '"'), "Missing product workflow: " + id);
-for (const tab of ["tour-quick","tour-bulk","tour-live"]) check(homepage.includes('for="' + tab + '"') && homepage.includes('id="' + tab + '"'), "Tour radio and label must match: " + tab);
+for (const id of ["use-cases", "features", "how-it-works", "faq"]) {
+  check(homepage.includes('id="' + id + '"'), "Missing product workflow: " + id);
+}
+check(homepage.includes('href="/blog"'), "Blog must be reachable from the homepage");
 for (const file of ["solar-energy.pdf","solar-energy.docx","solar-energy.md","solar-energy-html.zip","solar-energy.json","solar-energy.zip"]) check(read("examples.html").includes("/demo/"+file), "Missing example download: "+file);
 
 // Cloudflare auto-injection uses both the plain and versioned beacon URLs.

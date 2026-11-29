@@ -4,10 +4,11 @@ A static, privacy-preserving landing page managed in this standalone repository 
 
 ## Product experience and content architecture
 
-- **Home**: interactive quick-export, bulk-export and Live Save previews; product stories organized around export, history backup, automatic saving and privacy.
+- **Home**: local export workflows, real Workbench and popup previews, sample documents and a detailed FAQ.
 - **Features**: complete published capabilities grouped by user workflow.
 - **Examples**: real PDF, Word, Markdown, HTML and JSON from one synthetic conversation, with downloadable attachment bundle.
 - **Guides**: index of the existing search-intent pages.
+- **Blog**: publish a static article under `public/blog/`, link it from `public/blog.html` and add its canonical URL to `public/sitemap.xml`.
 - **Changelog**: GitHub release history, clearly distinguishing the Chrome Web Store version.
 - **Privacy**: unchanged extension and website policies.
 
@@ -19,10 +20,10 @@ Demo assets are generated in the unprivileged validation job from the pinned pub
 | --- | --- | --- |
 | `/export-all-gemini-chats` | `public/export-all-gemini-chats.html` | Bulk export all chats, skip completed exports |
 | `/import-google-takeout-gemini` | `public/import-google-takeout-gemini.html` | Import official Google Takeout ZIP, convert archives |
-| `/automatic-gemini-chat-backup` | `public/automatic-gemini-chat-backup.html` | Set up local Markdown Live Save |
+| `/automatic-gemini-chat-backup` | `public/automatic-gemini-chat-backup.html` | Background downloads and manually refreshing a local archive |
 | `/export-gemini-chat-formats` | `public/export-gemini-chat-formats.html` | Compare and export PDF, Word, Markdown, HTML, JSON |
 
-These are useful how-to pages, **not claims of support for unshipped features**. Published Chrome Web Store support is Gemini; other platform integrations are experimental. Live Save writes Markdown only, and only during active browser use with local-folder permissions. Attachment availability is conditional; scanning alone does not create a backup. Do not copy Extry's product claims (e.g. independent archive index, Excel export, server typeset PDF) into Gemini Exporter without implementation and verification.
+These are useful how-to pages, **not claims of support for unshipped features**. Published Chrome Web Store support is Gemini; other platform integrations are experimental. Describe background downloads as user-initiated. Automatic backup is unavailable in the advertised release. Attachment availability is conditional; scanning alone does not create a backup. Do not copy Extry's product claims (e.g. independent archive index, Excel export, server typeset PDF) into Gemini Exporter without implementation and verification.
 
 The light visual system is shared through `public/styles.css`, `public/product.css` and `public/guides.css`, with no external libraries or fonts. Each page must keep a unique title, meta description, self canonical URL, OG metadata, semantic headings, relevant Workbench terminology, internal links, privacy claims and honest limitations. When adding a page, link it from the homepage/other guides and add it to `public/sitemap.xml`. Keep `public/_headers`, privacy pages and `public/utm.js` behavior intact. Each guide's Chrome Web Store CTA carries a page-specific default `utm_campaign` while preserving validated inbound campaign parameters.
 
