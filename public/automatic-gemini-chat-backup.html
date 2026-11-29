@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Keep Gemini conversations backed up locally as Markdown when new replies finish. Learn how to enable Live Save in Gemini Exporter, including its browser and folder requirements.">
+  <meta name="description" content="Learn how to download Gemini chats in the background, save a local copy and refresh a batch. Automatic backup is unavailable in this release.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://otlfrosta.com/automatic-gemini-chat-backup">
   <link rel="icon" href="/assets/icon.png" type="image/png" sizes="128x128">
   <link rel="stylesheet" href="/styles.css?v=20261126-compact">
-  <link rel="stylesheet" href="/guides.css?v=20261126-light">
+  <link rel="stylesheet" href="/product.css?v=2">
+  <link rel="stylesheet" href="/analytics.css?v=20261126-light">
   <script src="/utm.js?v=2" defer></script>
-  <meta property="og:type" content="article">
+  <script defer src="/analytics.js?v=1"></script>
+  <script defer src="/github-stars.js?v=1"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Background Downloads and Local Gemini Backups | Gemini Exporter">
   <meta property="og:site_name" content="Gemini Exporter">
-  <meta property="og:title" content="Automatically Back Up Gemini Chats — Local Markdown Live Save">
-  <meta property="og:description" content="Keep Gemini conversations backed up locally as Markdown when new replies finish. Learn how to enable Live Save in Gemini Exporter, including its browser and folder requirements.">
+  <meta property="og:description" content="Learn how to download Gemini chats in the background, save a local copy and refresh a batch. Automatic backup is unavailable in this release.">
   <meta property="og:url" content="https://otlfrosta.com/automatic-gemini-chat-backup">
   <meta property="og:image" content="https://otlfrosta.com/demo/workbench.png">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Automatically Back Up Gemini Chats — Local Markdown Live Save | Gemini Exporter</title>
-  <link rel="stylesheet" href="/product.css?v=2">
-  <link rel="stylesheet" href="/analytics.css?v=20261126-light">
-  <script defer src="/analytics.js?v=1"></script>
-  <script defer src="/github-stars.js?v=1"></script>
+  <title>Background Downloads and Local Gemini Backups | Gemini Exporter</title>
+  <link rel="stylesheet" href="/archive.css">
 </head>
-<body class="guide-page">
+<body class="product-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header product-header wrap" id="top">
     <a class="brand" href="/" aria-label="Gemini Exporter homepage"><img class="brand-icon" src="/assets/icon.png" width="32" height="32" alt=""><span>Gemini Exporter</span></a>
@@ -33,98 +33,20 @@
       <a href="/features">Features</a>
       <a href="/examples">Examples</a>
       <a href="/guides">Guides</a>
-      <a href="/changelog">Changelog</a>
+      <a href="/blog">Blog</a><a href="/changelog">Changelog</a>
       <a class="product-github" href="https://github.com/OTLFrostA/gemini-exporter" target="_blank" rel="noopener noreferrer"><svg class="github-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.23.71-1.52-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15A10.75 10.75 0 0 1 12 6.75c.96 0 1.92.13 2.82.38 2.14-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.03.76 2.08v2.52c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span>GitHub</span><span class="github-stars" data-github-stars hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.43 1.07 6.27L12 17.34 6.38 20.3l1.07-6.27L2.9 9.6l6.3-.9Z"/></svg><span data-github-star-count></span><span class="sr-only"> stars</span></span></a>
     </nav>
-    <a data-store-cta class="nav-store product-nav-store" href="https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf?utm_source=otlfrosta.com&amp;utm_medium=website&amp;utm_campaign=automatic_gemini_chat_backup_navigation" target="_blank" rel="noopener noreferrer">Add to Chrome<span aria-hidden="true">↗</span></a>
+    <a data-store-cta class="nav-store product-nav-store" href="https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf?utm_source=otlfrosta.com&amp;utm_medium=website&amp;utm_campaign=automatic_backup_navigation" target="_blank" rel="noopener noreferrer">Add to Chrome<span aria-hidden="true">↗</span></a>
   </header>
   <main id="main">
-    <nav class="guide-breadcrumbs wrap" aria-label="Breadcrumb"><a href="/">Gemini Exporter</a><span aria-hidden="true">/</span><a href="/#use-cases">Guides</a><span aria-hidden="true">/</span><span aria-current="page">LOCAL MARKDOWN LIVE SAVE</span></nav>
-    <section class="guide-hero wrap" aria-labelledby="guide-title">
-      <div>
-        <p class="guide-eyebrow">LOCAL MARKDOWN LIVE SAVE</p>
-        <h1 id="guide-title">Automatically back up Gemini chats as Markdown</h1>
-        <p class="guide-lead">Want an updated local copy without repeatedly clicking Export? Live Save can update a conversation's Markdown file when Gemini finishes a reply during an active browsing session.</p>
-        <p class="guide-caption">Free and open source. Your conversation exports are processed in Chrome and saved to your own device.</p>
-        <div class="guide-actions">
-          <a data-store-cta class="button button-primary" href="https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf?utm_source=otlfrosta.com&amp;utm_medium=website&amp;utm_campaign=automatic_gemini_chat_backup" target="_blank" rel="noopener noreferrer">Add to Chrome <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline" href="#steps">Read the steps <span aria-hidden="true">↓</span></a>
-        </div>
-        <p class="guide-availability">Published extension: Google Gemini · ChatGPT, Claude and Grok integrations are experimental.</p>
-      </div>
-      <aside class="guide-facts" aria-label="Guide overview">
-        <p class="guide-facts-kicker">AT A GLANCE</p>
-        <h2>Hands-off Markdown updates</h2>
-        <ul>
-          <li><strong>Format</strong><span>Markdown (.md) only</span></li>
-            <li><strong>Destination</strong><span>User-authorized local folder</span></li>
-            <li><strong>When it runs</strong><span>While actively browsing Gemini in Chrome</span></li>
-        </ul>
-      </aside>
-    </section>
-
-    <section class="guide-section wrap" id="steps" aria-labelledby="steps-title">
-      <div class="guide-section-header">
-        <p class="kicker">STEP BY STEP</p>
-        <h2 id="steps-title">How to do it</h2>
-        <p>Live Save is a local folder workflow, not a remote synchronization service. Start with a manual bulk backup if you want a complete initial snapshot.</p>
-      </div>
-      <ol class="guide-steps">
-        <li><span class="guide-step-number">STEP 01</span><h3>Choose a local folder</h3><p>Open the Gemini Exporter Workbench, switch the output destination to <strong>Save to local folder</strong> and click <strong>Choose folder</strong> to grant access.</p></li>
-          <li><span class="guide-step-number">STEP 02</span><h3>Select Markdown (.md)</h3><p>Choose <strong>Markdown (.md)</strong> as the output format. Live Save currently does not write PDF, HTML or JSON automatically.</p></li>
-          <li><span class="guide-step-number">STEP 03</span><h3>Enable Live Save</h3><p>Turn on <strong>Live Save</strong> inside the local-folder card. Keep the correct Gemini account and local folder selected.</p></li>
-          <li><span class="guide-step-number">STEP 04</span><h3>Continue using Gemini</h3><p>When Gemini finishes new replies during active browsing, the extension updates the corresponding Markdown backup. Check the local files to confirm the result.</p></li>
-      </ol>
-    </section>
-
-    <section class="guide-section guide-section-visual wrap" aria-labelledby="details-title">
-      <div>
-        <p class="kicker">KNOW WHAT YOU'RE SAVING</p>
-        <h2 id="details-title">What Live Save does — and what it does not</h2>
-        <div class="guide-copy"><p>Live Save is meant to reduce the need to re-export an ongoing Gemini conversation by hand. It writes a Markdown update to the folder you explicitly authorized; the data does not pass through a hosted backup service operated by the extension.</p><p>It is not an always-on cloud agent. Updates depend on your browser session, platform access and local folder permissions. Switching away from local-folder delivery or choosing a non-Markdown export format pauses Live Save, even if the preference stays enabled.</p></div>
-      </div>
-      <figure class="guide-visual"><img src="/assets/live-save.svg" width="1280" height="800" loading="lazy" decoding="async" alt="Conceptual diagram of a finished Gemini reply updating a Markdown file in a local folder"><figcaption>Conceptual illustration · Live Save targets local Markdown files, not cloud storage.</figcaption></figure>
-    </section>
-
-    <section class="guide-section wrap" aria-labelledby="benefits-title">
-      <div class="guide-section-header"><p class="kicker">PRACTICAL BENEFITS</p><h2 id="benefits-title">Built for the way you work</h2></div>
-      <div class="guide-benefits-grid">
-        <article class="guide-benefit"><span class="benefit-symbol" aria-hidden="true">↻</span><h3>Fewer repeat exports</h3><p>New replies can update the local Markdown copy without another manual export click.</p></article>
-          <article class="guide-benefit"><span class="benefit-symbol" aria-hidden="true">⌁</span><h3>Readable plain-text files</h3><p>Markdown is easy to search, diff, edit and organize with other note-taking tools.</p></article>
-          <article class="guide-benefit"><span class="benefit-symbol" aria-hidden="true">▣</span><h3>Your folder, your control</h3><p>Files stay in a location you authorize; no exporter-hosted cloud backup is required.</p></article>
-      </div>
-    </section>
-
-    <aside class="guide-note wrap" aria-label="Important limits"><h2>What to keep in mind</h2><p><strong>Important boundaries:</strong> Live Save is <strong>Markdown-only</strong> and works during active browser use. Switching to Browser download or another format pauses it. Browser or folder permissions may need to be renewed after a restart. For a complete snapshot of earlier chats, <a href="/export-all-gemini-chats">run a bulk export</a>.</p></aside>
-
-    <section class="guide-section guide-questions wrap" id="questions" aria-labelledby="questions-title">
-      <div class="faq-intro"><p class="kicker">COMMON QUESTIONS</p><h2 id="questions-title">Answers before you export.</h2><p>Based on the published Gemini Exporter workflow and its current limitations.</p><a class="guide-link" href="https://github.com/OTLFrostA/gemini-exporter/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener noreferrer">Complete user guide <span aria-hidden="true">↗</span></a></div>
-      <div class="faq-list">
-        <details><summary>Does Live Save keep working when Chrome is closed? <span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>No. It is not an independently running cloud service. Keep Chrome open, be signed in to Gemini and maintain the required site and folder permissions.</p></div></details>
-          <details><summary>Can Live Save automatically create PDFs or HTML files? <span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Not currently. Live Save targets <strong>Markdown (.md)</strong> in an authorized local folder. Use a manual export for PDF, HTML or JSON.</p></div></details>
-          <details><summary>Why did Live Save stop after I changed export format? <span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>Selecting <strong>Browser download</strong> or a non-Markdown format pauses Live Save. Return to <strong>Save to local folder</strong> and Markdown; reauthorize the folder if prompted.</p></div></details>
-      </div>
-    </section>
-
-    <section class="guide-next wrap" aria-labelledby="next-title">
-      <p class="kicker">EXPLORE MORE</p>
-      <h2 id="next-title">Other ways to keep your Gemini chats</h2>
-      <div class="guide-next-grid">
-        <a href="/export-all-gemini-chats"><small>BULK GEMINI EXPORT</small><strong>How to export all your Gemini chats at once</strong><span>Read guide ↗</span></a>
-          <a href="/import-google-takeout-gemini"><small>GOOGLE TAKEOUT IMPORT</small><strong>Import a Google Takeout Gemini ZIP into readable chats</strong><span>Read guide ↗</span></a>
-          <a href="/export-gemini-chat-formats"><small>GEMINI EXPORT FORMATS</small><strong>Export Gemini chats to PDF, Word, Markdown, HTML or JSON</strong><span>Read guide ↗</span></a>
-      </div>
-    </section>
-
-    <section class="closing wrap" aria-labelledby="closing-title">
-      <div><p class="kicker">READY TO KEEP YOUR CONVERSATIONS?</p><h2 id="closing-title">Your chats. Your local files.</h2><p>No exporter account, subscription or developer-hosted upload.</p></div>
-      <a data-store-cta class="button button-primary" href="https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf?utm_source=otlfrosta.com&amp;utm_medium=website&amp;utm_campaign=automatic_gemini_chat_backup" target="_blank" rel="noopener noreferrer">Get Gemini Exporter <span aria-hidden="true">↗</span></a>
-    </section>
+<article class="reader wrap"><header><p class="kicker"><a href="/guides">← Guides</a></p><h1>Download Gemini chats in the background</h1><p class="lede">Start an export in the Workbench. Your browser prepares the files locally and delivers them through Chrome downloads.</p></header>
+<h2 id="steps">Save your first batch</h2><ol><li>Sign in to Gemini, open the Workbench and click <strong>Sync All</strong>.</li><li>Select the chats you want to keep. Choose a format and enable attachments if you need the original files.</li><li>Choose <strong>Browser download</strong> and click <strong>Export selected</strong>. Keep Chrome open while the export runs.</li><li>Open Chrome downloads to find the result. Extract multi-file ZIPs before opening documents with linked assets.</li></ol>
+<h2 id="questions">Does this automatically back up future chats?</h2><p>Automatic backup is unavailable in this release. Each export starts with your selection. To refresh your archive, sync again and skip unchanged conversations that were already exported.</p><h2>Can I write directly to a folder?</h2><p>Choose the local-folder destination and grant Chrome permission to write there. This is useful for a large collection because you can inspect individual documents without unpacking a ZIP.</p><p><a href="/export-all-gemini-chats">Read the complete bulk export guide →</a></p></article>
   </main>
   <footer class="footer product-footer wrap">
     <div class="product-footer-main">
       <a class="brand" href="/"><img class="brand-icon" src="/assets/icon.png" width="28" height="28" alt=""><span>Gemini Exporter</span></a>
-      <div class="product-footer-links"><a href="/features">Features</a><a href="/examples">Examples</a><a href="/guides">Guides</a><a href="/changelog">Changelog</a><a href="https://github.com/OTLFrostA/gemini-exporter" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/privacy">Extension privacy</a><a href="/website-privacy">Website privacy</a></div>
+      <div class="product-footer-links"><a href="/features">Features</a><a href="/examples">Examples</a><a href="/guides">Guides</a><a href="/blog">Blog</a><a href="/changelog">Changelog</a><a href="https://github.com/OTLFrostA/gemini-exporter" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/privacy">Extension privacy</a><a href="/website-privacy">Website privacy</a></div>
     </div>
     <div class="product-footer-meta"><span>Independent open-source project. Not affiliated with Google.</span><button class="analytics-settings" type="button" data-analytics-settings hidden>Analytics preferences</button></div>
   </footer>
