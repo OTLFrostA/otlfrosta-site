@@ -14,6 +14,10 @@ A static, privacy-preserving landing page managed in this standalone repository 
 
 Demo assets are generated in the unprivileged validation job from the pinned published extension commit `67c7dc5eb5e4d1cac2a8cf0171bf684b1474b152` (v2.1.1). The actual L4 renderers and Typst WASM produce five file formats from synthetic inputs; the extension's existing anonymous README screenshot test captures the actual UI in sandboxed Chromium with outbound requests blocked. The validated assets are cached and passed to the deployment job as an artifact. No real user chats or account credentials are used; the validation job does not have deployment secrets. The release source exposes five formats including Word; the screenshot fixture's stale four-format assertion is updated only in the temporary checkout, not the product UI. Do not replace actual sample outputs with manually composed look-alikes. To regenerate for a future release, update the pinned source, script, assertions, cache key, release notes, and advertised feature set together.
 
+## Site languages
+
+Each English page has a static Simplified Chinese counterpart under `public/zh/`, including guides, articles, and the policy pages. When publishing or changing content, update both editions, their canonical and alternate links, and the sitemap. The shared header switch preserves the current page, query parameters and section. On entry through an original URL, the first supported browser language selects the edition unless a manual preference was saved. Direct Chinese links open in Chinese.
+
 ## Search-intent guides
 
 | Clean URL | Static source | Search intent |
