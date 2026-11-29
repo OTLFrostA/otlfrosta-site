@@ -160,6 +160,20 @@ for (const [file, route] of [
   check(body.includes('id="main"'), file + ": missing main landmark");
   check(body.includes("<title>"), file + ": missing title");
 }
+for (const file of htmlFiles) {
+  const name = relative(siteRoot, file).replaceAll(sep, "/");
+  const chinese = name.startsWith("zh/");
+  const base = chinese ? name.slice(3) : name;
+  const route = base === "index.html" ? "/" : "/" + base.replace(/\.html$/, "");
+  const current = origin + (chinese ? "/zh" : "") + route;
+  const content = readFileSync(file, "utf8");
+  check(content.includes('<html lang="' + (chinese ? "zh-Hans" : "en") + '">'), name + ": incorrect page language");
+  check(locs.includes(current) && content.includes('rel="canonical" href="' + current + '"'), name + ": incorrect canonical or sitemap entry");
+  for (const [language, prefix] of [["en", ""], ["zh-Hans", "/zh"]]) {
+    check(content.includes('hreflang="' + language + '" href="' + origin + prefix + route + '"'), name + ": missing alternate for " + language);
+  }
+  check(content.includes('data-locale="' + (chinese ? "en" : "zh") + '"'), name + ": missing language switch");
+}
 for (const loc of locs) inspectLink("sitemap.xml", loc, origin + "/", idsByFile);
 
 for (const policy of ["privacy.html", "website-privacy.html"]) {
