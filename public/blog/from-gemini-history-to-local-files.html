@@ -12,9 +12,12 @@
   <link rel="stylesheet" href="/styles.css?v=20261126-compact">
   <link rel="stylesheet" href="/product.css?v=2">
   <link rel="stylesheet" href="/analytics.css?v=20261126-light">
+  <link rel="stylesheet" href="/archive.css?v=20261129">
+  <link rel="stylesheet" href="/navigation.css?v=20261129">
+  <script src="/language.js"></script>
   <script src="/utm.js?v=2" defer></script>
-  <script defer src="/analytics.js?v=1"></script>
-  <script defer src="/github-stars.js?v=1"></script>
+  <script src="/analytics.js?v=1" defer></script>
+  <script src="/github-stars.js?v=1" defer></script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="From Gemini History to Local Files | Gemini Exporter Blog">
   <meta property="og:site_name" content="Gemini Exporter">
@@ -23,12 +26,21 @@
   <meta property="og:image" content="https://otlfrosta.com/demo/workbench.png">
   <meta name="twitter:card" content="summary_large_image">
   <title>From Gemini History to Local Files | Gemini Exporter Blog</title>
-  <link rel="stylesheet" href="/archive.css">
   <link rel="alternate" hreflang="en" href="https://otlfrosta.com/blog/from-gemini-history-to-local-files">
   <link rel="alternate" hreflang="zh-Hans" href="https://otlfrosta.com/zh/blog/from-gemini-history-to-local-files">
   <link rel="alternate" hreflang="x-default" href="https://otlfrosta.com/blog/from-gemini-history-to-local-files">
-  <link rel="stylesheet" href="/navigation.css">
-  <script src="/language.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "From Gemini history to local files",
+    "description": "A technical walkthrough of the local Gemini export process, from account discovery and Takeout import to rendering and verifying portable documents.",
+    "datePublished": "2026-11-26",
+    "author": { "@type": "Organization", "name": "Gemini Exporter" },
+    "publisher": { "@type": "Organization", "name": "Gemini Exporter" },
+    "mainEntityOfPage": "https://otlfrosta.com/blog/from-gemini-history-to-local-files"
+  }
+  </script>
 </head>
 <body class="product-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,28 +50,97 @@
       <a href="/features">Features</a>
       <a href="/examples">Examples</a>
       <a href="/guides">Guides</a>
-      <a href="/blog">Blog</a><a href="/changelog">Changelog</a>
+      <a href="/blog" aria-current="page">Blog</a>
+      <a href="/changelog">Changelog</a>
       <a class="product-github" href="https://github.com/OTLFrostA/gemini-exporter" target="_blank" rel="noopener noreferrer"><svg class="github-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.23.71-1.52-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15A10.75 10.75 0 0 1 12 6.75c.96 0 1.92.13 2.82.38 2.14-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.03.76 2.08v2.52c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span>GitHub</span><span class="github-stars" data-github-stars hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.43 1.07 6.27L12 17.34 6.38 20.3l1.07-6.27L2.9 9.6l6.3-.9Z"/></svg><span data-github-star-count></span><span class="sr-only"> stars</span></span></a>
     </nav>
-    <div class="header-actions"><a class="locale-switch" data-locale="zh" lang="zh-Hans" href="/zh/blog/from-gemini-history-to-local-files?lang=zh">中文</a>
+    <div class="header-actions">
+      <a class="locale-switch" data-locale="zh" lang="zh-Hans" href="/zh/blog/from-gemini-history-to-local-files?lang=zh">中文</a>
       <a data-store-cta class="nav-store product-nav-store" href="https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf?utm_source=otlfrosta.com&amp;utm_medium=website&amp;utm_campaign=blog_local_files_navigation" target="_blank" rel="noopener noreferrer">Add to Chrome<span aria-hidden="true">↗</span></a>
     </div>
   </header>
+
   <main id="main">
-<article class="reader wrap"><header><p class="kicker"><a href="/blog">← Engineering blog</a></p><h1>From Gemini history to local files</h1><p class="lede">A conversation appearing in the Workbench and a document sitting in your Downloads folder are two different milestones.</p></header>
-<h2>Start with a catalog</h2><p>Sync All asks Gemini for the conversations available to the signed-in account. The Workbench can then show a searchable list of titles. This first pass lets you decide what to keep before spending time retrieving long conversations and their attachments.</p>
-<h2>Bring in a second source</h2><p>An older conversation may still be present in a Google Takeout ZIP. Import the original archive in the Workbench to add supported activity to the local catalog. Review the account and titles before selecting a batch. Takeout can only contribute what Google included in that archive.</p>
-<h2>Choose what the file needs to preserve</h2><p>A PDF captures a laid-out page. Markdown keeps the text easy to edit. HTML can link to neighboring assets, while JSON is useful when another program needs to distinguish turns. The <a href="/examples">solar-energy samples</a> show what each renderer does with the same input, including a formula and a table.</p>
-<h2>Check the archive away from Gemini</h2><p>Extract the downloaded ZIP and open a document locally. Compare the first and last turns of a familiar chat, then open an attachment from inside the document. Move the entire extracted folder together to preserve relative links. If an attachment is missing, check the export report and whether the original is still accessible.</p>
-<p><a href="/export-all-gemini-chats">Walk through a bulk export →</a></p></article>
+    <div class="wrap article-shell">
+      <article class="reader">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/blog">Blog</a>
+          <span aria-hidden="true">/</span>
+          <span>Export Internals</span>
+        </nav>
+
+        <header>
+          <div class="blog-meta">
+            <span class="blog-tag">Export Internals</span>
+            <time datetime="2026-11-26">Nov 26, 2026</time>
+            <span>· 4 min read</span>
+          </div>
+          <h1>From Gemini history to local files</h1>
+          <p class="lede">A conversation appearing in the Workbench and a document sitting in your Downloads folder are two different milestones.</p>
+        </header>
+
+        <div class="callout callout-emerald">
+          <strong>Local-first principle:</strong> Every stage described below — catalog indexing, Google Takeout parsing, document rendering, and file delivery — runs directly inside your browser with zero third-party upload servers.
+        </div>
+
+        <h2 id="catalog">Start with a catalog</h2>
+        <p><strong>Sync All</strong> asks Gemini for the conversations available to your signed-in account. The Workbench can then display a searchable list of titles, timestamps, and export statuses. Separating discovery from export lets you decide what to keep before spending time retrieving long multi-turn conversations and their attachments.</p>
+
+        <h2 id="takeout">Bring in a second source</h2>
+        <p>An older conversation may no longer appear in Gemini's live sidebar, yet still exist inside a Google Takeout ZIP. Import the original archive directly in the Workbench (without unzipping it) to add supported activity into the same local catalog. Review the selected Google account and titles before starting a batch — Takeout can only contribute what Google included in that archive.</p>
+
+        <h2 id="format">Choose what the file needs to preserve</h2>
+        <p>Different workflows call for different outputs. A <strong>PDF</strong> captures a fixed, locally typeset page via Typst WASM. <strong>Markdown</strong> keeps plain text easy to edit in Obsidian or track in Git. <strong>Word (.docx)</strong> creates native editable documents with OMML equations. <strong>HTML</strong> opens cleanly offline in any browser with linked assets, while <strong>JSON</strong> is built for scripts that need structured turns. The <a href="/examples">solar-energy samples</a> show what each renderer produces from the exact same input, including a formula, table, code block, and attachments.</p>
+
+        <h2 id="verify">Check the archive away from Gemini</h2>
+        <p>Extract the downloaded ZIP and open a document locally. Compare the first and last turns of a familiar chat, then open an attachment from inside the document. Keep the extracted folder together so relative links continue to work. If an attachment is missing, inspect the export report to see whether the original source URL expired or returned a permission error.</p>
+
+        <div class="article-footer-box">
+          <div>
+            <h3>Ready to archive your own Gemini history?</h3>
+            <p>Walk through a complete bulk export or inspect all five sample file formats.</p>
+          </div>
+          <div class="format-actions">
+            <a class="btn btn-primary" href="/export-all-gemini-chats">Bulk export guide →</a>
+            <a class="btn btn-secondary" href="/blog">Back to Blog</a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="toc-sidebar" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#catalog">Start with a catalog</a></li>
+          <li><a href="#takeout">Bring in a second source</a></li>
+          <li><a href="#format">Choose what the file preserves</a></li>
+          <li><a href="#verify">Check the archive offline</a></li>
+        </ol>
+      </aside>
+    </div>
   </main>
+
   <footer class="footer product-footer wrap">
     <div class="product-footer-main">
       <a class="brand" href="/"><img class="brand-icon" src="/assets/icon.png" width="28" height="28" alt=""><span>Gemini Exporter</span></a>
-      <div class="product-footer-links"><a href="/features">Features</a><a href="/examples">Examples</a><a href="/guides">Guides</a><a href="/blog">Blog</a><a href="/changelog">Changelog</a><a href="https://github.com/OTLFrostA/gemini-exporter" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/privacy">Extension privacy</a><a href="/website-privacy">Website privacy</a></div>
+      <div class="product-footer-links">
+        <a href="/features">Features</a>
+        <a href="/examples">Examples</a>
+        <a href="/guides">Guides</a>
+        <a href="/blog">Blog</a>
+        <a href="/changelog">Changelog</a>
+        <a href="https://github.com/OTLFrostA/gemini-exporter" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/privacy">Extension privacy</a>
+        <a href="/website-privacy">Website privacy</a>
+      </div>
     </div>
-    <div class="product-footer-meta"><span>Independent open-source project. Not affiliated with Google.</span><button class="analytics-settings" type="button" data-analytics-settings hidden>Analytics preferences</button></div>
+    <div class="product-footer-meta">
+      <span>Independent open-source project (MIT). Not affiliated with Google.</span>
+      <button class="analytics-settings" type="button" data-analytics-settings hidden>Analytics preferences</button>
+    </div>
   </footer>
+
   <aside class="analytics-consent" data-analytics-consent hidden aria-label="Optional website analytics">
     <strong>Optional website analytics</strong>
     <p>Allow Google Analytics to measure visits and store-link clicks using analytics cookies? This is separate from the extension. No advertising tracking. <a href="/website-privacy">Privacy details</a>.</p>

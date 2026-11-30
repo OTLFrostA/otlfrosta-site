@@ -8,7 +8,7 @@ A static, privacy-preserving landing page managed in this standalone repository 
 - **Features**: complete published capabilities grouped by user workflow.
 - **Examples**: real PDF, Word, Markdown, HTML and JSON from one synthetic conversation, with downloadable attachment bundle.
 - **Guides**: index of the existing search-intent pages.
-- **Blog**: publish a static article under `public/blog/`, link it from `public/blog.html` and add its canonical URL to `public/sitemap.xml`.
+- **Blog**: copy `templates/blog-post.en.html` to `public/blog/<slug>.html` and `templates/blog-post.zh.html` to `public/zh/blog/<slug>.html`, add cards to `public/blog.html` & `public/zh/blog.html` (with matching `data-category` values: `internals`, `privacy`, `workflows`, or `releases`), and add both canonical URLs to `public/sitemap.xml`.
 - **Changelog**: GitHub release history, clearly distinguishing the Chrome Web Store version.
 - **Privacy**: unchanged extension and website policies.
 

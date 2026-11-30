@@ -5,30 +5,107 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="在自己的设备上保存 Gemini 历史。批量导出对话、导入 Google Takeout，在 Chrome 内生成 Markdown、PDF、Word、HTML 或 JSON。">
+  <meta name="description" content="100% 本地运行的免费开源 Chrome 扩展：全量保存 Google Gemini 历史对话、导入 Google Takeout 归档、后台自动下载 PDF、Word、Markdown、HTML 或 JSON，零服务器上传。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://otlfrosta.com/zh/">
   <link rel="icon" href="/assets/icon.png" type="image/png" sizes="128x128">
   <link rel="stylesheet" href="/styles.css?v=20261126-compact">
   <link rel="stylesheet" href="/product.css?v=2">
   <link rel="stylesheet" href="/analytics.css?v=20261126-light">
+  <link rel="stylesheet" href="/archive.css?v=20261129">
+  <link rel="stylesheet" href="/navigation.css?v=20261129">
+  <script src="/language.js"></script>
   <script src="/utm.js?v=2" defer></script>
-  <script defer src="/analytics.js?v=1"></script>
-  <script defer src="/github-stars.js?v=1"></script>
+  <script src="/analytics.js?v=1" defer></script>
+  <script src="/github-stars.js?v=1" defer></script>
+  <script src="/site.js?v=1" defer></script>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Gemini Exporter | 在本地导出 Gemini 对话记录">
+  <meta property="og:title" content="Gemini Exporter — 100% 本地全量保存你的 Gemini 对话">
   <meta property="og:site_name" content="Gemini Exporter">
-  <meta property="og:description" content="在自己的设备上保存 Gemini 历史。批量导出对话、导入 Google Takeout，在 Chrome 内生成 Markdown、PDF、Word、HTML 或 JSON。">
+  <meta property="og:description" content="免费开源、完全本地处理的 Chrome 扩展：全量保存 Gemini 聊天记录，支持 Google Takeout 导入、后台下载及 PDF / Word / Markdown / HTML / JSON 五种格式。">
   <meta property="og:url" content="https://otlfrosta.com/zh/">
   <meta property="og:image" content="https://otlfrosta.com/demo/workbench.png">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Gemini Exporter | 在本地导出 Gemini 对话记录</title>
-  <link rel="stylesheet" href="/archive.css">
+  <title>Gemini Exporter — 100% 本地全量保存你的 Gemini 对话</title>
   <link rel="alternate" hreflang="en" href="https://otlfrosta.com/">
   <link rel="alternate" hreflang="zh-Hans" href="https://otlfrosta.com/zh/">
   <link rel="alternate" hreflang="x-default" href="https://otlfrosta.com/">
-  <link rel="stylesheet" href="/navigation.css">
-  <script src="/language.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Gemini Exporter",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Edge, Brave (Chromium)",
+        "softwareVersion": "2.1.1",
+        "url": "https://otlfrosta.com/zh/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf",
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "免费开源、100% 本地运行的 Chrome 扩展：批量全量导出 Google Gemini 历史对话为 PDF、Word (DOCX)、Markdown、HTML 和 JSON，支持 Google Takeout 导入与浏览器后台下载。"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Gemini Exporter 所有操作都完全在本地完成吗？聊天记录会上传服务器吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "是的。导入 Google Takeout 压缩包、整理对话目录、使用内置 Typst WASM 排版 PDF、生成 Word/Markdown/HTML/JSON 以及保存文件，全部在你的浏览器本机完成。扩展没有开发者后台服务器，不要求注册账号，也没有任何遥测统计。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "可以一次性全量导出所有 Google Gemini 历史对话吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。在登录了 Gemini 的 Chrome 配置中打开工作台，点击「同步会话」即可扫描当前账号可访问的全部历史对话，再一键全选或筛选导出。更早的历史还可以通过导入 Google Takeout 原始 ZIP 合并到同一目录中。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "后台自动下载是怎么工作的？当前版本支持定时自动备份吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在工作台勾选对话并选择「浏览器下载」后点击导出，扩展会在本机整理并交由 Chrome 后台完成下载（多篇对话自动打包为一个 ZIP），你可以继续浏览其他网页。需要说明的是，完全无人值守的自动备份功能在当前商店发布版（v2.1.1）中暂未开放，计划在后续版本推出。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "支持哪些导出格式？数学公式、代码、表格和图片能完整保留吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持 PDF（本地 Typst WASM 排版）、Word（.docx，原生可编辑公式）、Markdown（.md）、离线 HTML 以及结构化 JSON 五种格式，完整保留支持的 LaTeX 数学公式、表格、代码块、标题层级以及仍可访问的图片和附件。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "使用需要 Gemini API 密钥、注册账号或付费订阅吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "完全不需要。Gemini Exporter 免费且基于 MIT 协议开源，直接复用你在 Chrome 中已登录的 Gemini 会话读取历史，无需 API Key，无需额外注册，也没有付费墙。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "网页端看不到的更早对话，怎么通过 Google Takeout 补全？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "从 Google Takeout 导出 Gemini 应用活动压缩包后，无需解压，直接在工作台导入原始 ZIP 文件即可。受支持的旧对话会合并到本地目录中，与在线历史一起搜索和批量导出。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="product-page home-page">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -38,55 +115,585 @@
       <a href="/zh/features">功能</a>
       <a href="/zh/examples">导出示例</a>
       <a href="/zh/guides">使用指南</a>
-      <a href="/zh/blog">博客</a><a href="/zh/changelog">更新日志</a>
+      <a href="/zh/blog">博客</a>
+      <a href="/zh/changelog">更新日志</a>
+      <a class="product-github" href="https://github.com/OTLFrostA/gemini-exporter" target="_blank" rel="noopener noreferrer"><svg class="github-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.23.71-1.52-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15A10.75 10.75 0 0 1 12 6.75c.96 0 1.92.13 2.82.38 2.14-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.03.76 2.08v2.52c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span>GitHub</span><span class="github-stars" data-github-stars hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.43 1.07 6.27L12 17.34 6.38 20.3l1.07-6.27L2.9 9.6l6.3-.9Z"/></svg><span data-github-star-count></span><span class="sr-only"> 个星标</span></span></a>
     </nav>
-    <div class="header-actions"><a class="locale-switch" data-locale="en" lang="en" href="/?lang=en">English</a>
+    <div class="header-actions">
+      <a class="locale-switch" data-locale="en" lang="en" href="/?lang=en">English</a>
       <a data-store-cta class="nav-store product-nav-store" href="https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf?utm_source=otlfrosta.com&amp;utm_medium=website&amp;utm_campaign=navigation" target="_blank" rel="noopener noreferrer">添加至 Chrome<span aria-hidden="true">↗</span></a>
     </div>
   </header>
-  <main id="main">
 
-    <section class="archive-hero wrap">
-      <div class="archive-copy"><p class="kicker">Gemini 对话本地导出</p>
-        <h1>你的 Gemini 对话，<br><em>留在你的设备上。</em></h1>
-        <p class="lede">把 Gemini 历史保存成随时可读的文件。在自己的浏览器里整理对话、下载附件，一次导出整个对话库。</p>
-        <div class="archive-actions"><a data-store-cta class="button button-primary" href="https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf?utm_source=otlfrosta.com&amp;utm_medium=website&amp;utm_campaign=hero" target="_blank" rel="noopener noreferrer">添加至 Chrome<span aria-hidden="true">↗</span></a><a class="product-github" href="https://github.com/OTLFrostA/gemini-exporter" target="_blank" rel="noopener noreferrer"><svg class="github-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.23.71-1.52-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15A10.75 10.75 0 0 1 12 6.75c.96 0 1.92.13 2.82.38 2.14-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.03.76 2.08v2.52c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span>GitHub</span><span class="github-stars" data-github-stars hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.43 1.07 6.27L12 17.34 6.38 20.3l1.07-6.27L2.9 9.6l6.3-.9Z"/></svg><span data-github-star-count></span><span class="sr-only"> 个星标</span></span></a></div>
-        <p class="hero-note">免费开源 · 无需 API 密钥</p>
-        <a class="text-link sample-shortcut" href="/zh/examples">打开示例文件 →</a>
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero-band">
+      <div class="wrap hero-layout">
+        <div class="hero-header">
+          <p class="kicker kicker-pill"><span class="kicker-dot" aria-hidden="true"></span>100% 本地运行 · 免费开源 (MIT) · Chrome 商店版 v2.1.1</p>
+          <h1>全量保存你的 Gemini 对话，<br><em>一切完全在本地完成。</em></h1>
+          <p class="hero-lede">一次性批量归档全部 Google Gemini 历史记录，合并 Google Takeout 旧归档，并通过浏览器后台下载为 PDF、Word、Markdown、HTML 或 JSON —— 无需 API 密钥，零服务器上传，数据始终掌握在自己手中。</p>
+          <div class="hero-cta-row">
+            <a data-store-cta class="btn btn-primary" href="https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf?utm_source=otlfrosta.com&amp;utm_medium=website&amp;utm_campaign=hero" target="_blank" rel="noopener noreferrer">免费添加至 Chrome<span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="/zh/examples">查看真实导出示例 →</a>
+            <a class="btn btn-secondary" href="#local-first">了解纯本地架构</a>
+          </div>
+          <ul class="hero-trust-strip" aria-label="核心保障">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>零服务器上传</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>无需 API 密钥或注册</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>全量历史 + Takeout 导入</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>5 种格式 + 图片附件</li>
+          </ul>
+        </div>
+
+        <!-- Interactive Product Stage -->
+        <div class="stage-card" data-tabs>
+          <div class="stage-toolbar">
+            <div class="stage-window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="stage-tabs" role="tablist" aria-label="产品界面预览">
+              <button type="button" class="stage-tab" role="tab" id="tab-workbench" aria-selected="true" aria-controls="panel-workbench" tabindex="0">工作台（全量批量导出）</button>
+              <button type="button" class="stage-tab" role="tab" id="tab-popup" aria-selected="false" aria-controls="panel-popup" tabindex="-1">快捷弹窗（一键保存当前对话）</button>
+            </div>
+            <span class="stage-badge">Chrome 本地运行</span>
+          </div>
+
+          <div class="stage-panel" role="tabpanel" id="panel-workbench" aria-labelledby="tab-workbench">
+            <figure class="stage-figure">
+              <a class="stage-shot-link" href="/demo/workbench.png" data-lightbox data-lightbox-title="Gemini Exporter 工作台 — 全量同步、搜索筛选与本地批量导出" aria-label="放大查看工作台截图">
+                <img src="/demo/workbench.png" alt="Gemini Exporter 工作台界面，展示已同步的对话列表、搜索筛选、批量选择和本地下载选项" width="1280" height="800" fetchpriority="high">
+                <span class="stage-zoom-hint">点击放大查看 ↗</span>
+              </a>
+              <figcaption class="stage-caption">
+                <span><strong>工作台：</strong>一键同步全部可访问对话，导入 Google Takeout 压缩包，增量跳过未变化项，支持浏览器后台 ZIP 下载或直写本地文件夹。</span>
+                <a href="/demo/workbench.png" target="_blank" rel="noopener noreferrer">查看原尺寸 PNG ↗</a>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="stage-panel" role="tabpanel" id="panel-popup" aria-labelledby="tab-popup" hidden>
+            <figure class="stage-figure">
+              <a class="stage-shot-link stage-shot-popup" href="/demo/popup.png" data-lightbox data-lightbox-title="快捷导出弹窗 — 一键导出当前正在浏览的 Gemini 对话" aria-label="放大查看快捷导出弹窗截图">
+                <img src="/demo/popup.png" alt="Gemini Exporter 快捷弹窗，一键将当前打开的 Gemini 对话导出为本地文件" width="360" height="296" loading="lazy">
+                <span class="stage-zoom-hint">点击放大查看 ↗</span>
+              </a>
+              <figcaption class="stage-caption">
+                <span><strong>快捷导出：</strong>在 gemini.google.com 打开任意对话，点开插件图标选择格式，即可单篇快速落盘。</span>
+                <a href="/demo/popup.png" target="_blank" rel="noopener noreferrer">查看原尺寸 PNG ↗</a>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
-      <fieldset class="preview-switch"><legend class="sr-only">了解 Gemini Exporter</legend>
-        <input class="sr-only" type="radio" id="preview-workbench" name="preview" checked>
-        <input class="sr-only" type="radio" id="preview-popup" name="preview">
-        <div class="preview-controls"><label for="preview-workbench">批量导出</label><label for="preview-popup">快捷导出</label></div>
-        <figure class="archive-figure workbench-shot"><a href="/demo/workbench.png" aria-label="查看工作台原尺寸截图"><img src="/demo/workbench.png" alt="工作台显示已同步的对话列表、批量选择和本地下载选项" width="1280" height="800" fetchpriority="high"></a><figcaption><span>Gemini Exporter 工作台</span><a href="/demo/workbench.png">查看原图 ↗</a></figcaption></figure>
-        <figure class="archive-figure popup-shot"><a href="/demo/popup.png" aria-label="查看快捷导出弹窗原图"><img src="/demo/popup.png" width="360" height="296" alt="导出当前 Gemini 对话的扩展弹窗"></a><figcaption><span>当前对话</span><a href="/demo/popup.png">查看原图 ↗</a></figcaption></figure>
-      </fieldset>
     </section>
-    <section class="archive-band" id="features"><div class="wrap"><h2>将历史记录保存到硬盘</h2>
-      <div class="workflow-grid" id="how-it-works">
-      <article><h3>汇集对话历史</h3><p>同步 Gemini 账号可访问的全部对话，还可通过 Google Takeout ZIP 将旧对话补充到同一目录。</p><a href="/zh/export-all-gemini-chats">批量导出 Gemini 对话 →</a></article>
-      <article id="live-save"><h3>在后台下载</h3><p>勾选对话并开始导出。Chrome 会处理下载，多个文件自动打包为 ZIP。</p><a href="/zh/automatic-gemini-chat-backup">了解下载流程 →</a></article>
-      <article><h3>本地处理</h3><p>在设备上完成导入、排版和保存。浏览器通过已有的登录会话读取 Gemini，将文件写入你选择的位置。</p><a href="/zh/privacy">查看隐私政策 →</a></article></div></div>
+
+    <!-- Pillar 1: 100% Local-First Architecture -->
+    <section class="section-block wrap" id="local-first" aria-labelledby="local-first-title">
+      <div class="local-architecture">
+        <div>
+          <p class="kicker">核心架构 · 隐私优先设计</p>
+          <h2 id="local-first-title">所有操作都在你的浏览器里完成，<br>没有云端中转服务器。</h2>
+          <p class="section-lead">AI 对话里常常包含私人笔记、工作代码与研究资料。Gemini Exporter 将目录索引、Takeout 解析、Typst WASM 本地 PDF 排版、Word 文档生成以及文件落盘全部放在你的设备上执行。</p>
+          <ul class="local-pillars">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <div><strong>零开发者服务器</strong>没有中转代理、没有云端转换接口，聊天内容绝不离开你的设备。</div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <div><strong>复用已有登录会话</strong>通过 Chrome 中已登录的 Gemini 会话直接读取，无需交出账号密码。</div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+              <div><strong>MIT 协议完全开源</strong>每一行网络请求、本地存储与格式渲染代码均可在 GitHub 审计。</div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+              <div><strong>零扩展遥测追踪</strong>不收集使用数据，不要求注册登录，无 API 密钥，无付费墙。</div>
+            </li>
+          </ul>
+          <div class="privacy-links">
+            <a class="text-link" href="/zh/privacy">阅读扩展隐私政策 →</a>
+            <a class="text-link" href="https://github.com/OTLFrostA/gemini-exporter" target="_blank" rel="noopener noreferrer">前往 GitHub 审计源码 ↗</a>
+          </div>
+        </div>
+
+        <div class="arch-diagram" aria-label="纯本地数据流示意图">
+          <div class="arch-node">
+            <div class="arch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+            <div>
+              <strong>已登录的 Gemini 会话 &amp; Takeout ZIP</strong>
+              <span>仅直接读取你授权的 Gemini 站点或本地压缩包</span>
+            </div>
+          </div>
+          <div class="arch-arrow">↓ 浏览器内直连处理 ↓</div>
+          <div class="arch-node arch-node-local">
+            <div class="arch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg></div>
+            <div>
+              <strong>Chrome 本地引擎（JS + Typst WASM）</strong>
+              <span>在本机内存中完成目录整理与 PDF / Word / Markdown / HTML / JSON 渲染</span>
+            </div>
+          </div>
+          <div class="arch-arrow">↓ 直接写入硬盘 ↓</div>
+          <div class="arch-node">
+            <div class="arch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h6l2 2h10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg></div>
+            <div>
+              <strong>你的本地硬盘（ZIP 或本地文件夹）</strong>
+              <span>离线可读、永久可控的标准文档与图片附件</span>
+            </div>
+          </div>
+          <div class="arch-blocked">
+            <span>第三方 / 开发者上传服务器</span>
+            <span>0 字节上传</span>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="archive-sample wrap" id="use-cases"><div><p class="kicker">导出示例</p><h2>同一段对话，<br>五种文件格式。</h2><p class="lede">看看一段关于太阳能发电量计算的对话导出后是什么样子。打开 PDF 预览排版，或下载可编辑的文件。</p><div class="sample-links"><a href="/demo/solar-energy.pdf">PDF ↗</a><a href="/demo/solar-energy.docx">Word ↗</a><a href="/demo/solar-energy.md">Markdown ↗</a><a href="/demo/solar-energy-html.zip">HTML ↗</a><a href="/demo/solar-energy.json">JSON ↗</a></div><a class="text-link" href="/zh/examples">查看完整示例 →</a></div>
-    <a class="paper-sample" href="/demo/solar-energy.pdf"><img src="/demo/pdf-preview.png" width="840" height="1188" loading="lazy" alt="打开「家用太阳能发电」对话导出的 PDF"></a></section>
-    <section class="faq-section wrap product-faq" id="faq"><div class="faq-intro"><p class="kicker">使用帮助</p><h2>常见问题</h2><a class="text-link" href="/zh/guides">浏览使用指南 →</a></div><div class="faq-list"><details><summary>能一次导出所有 Gemini 对话吗？<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>在平时使用 Gemini 的 Chrome 用户配置中打开工作台，点击 <strong>同步会话</strong>。勾选要保存的对话，选择格式，再点击 <strong>导出选中</strong>。同步负责建立目录，导出负责生成文件。目录覆盖当前账号可访问的历史。 <a href="/zh/export-all-gemini-chats">查看批量导出指南</a>。</p></div></details>
-<details><summary>哪些步骤在本机完成？<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>浏览器在本机导入 Takeout 归档、整理对话、排版并写入文件。读取在线历史和附件时，需要连接 Gemini 或原文件所在的网站。选择浏览器下载或本地文件夹，即可在自己的设备上完成导出，全程无需向导出服务上传对话。 <a href="/zh/privacy">阅读扩展隐私政策</a>。</p></div></details>
-<details><summary>需要 API 密钥或注册新账号吗？<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>无需额外注册、订阅或提供 API 密钥。Gemini Exporter 免费开源，使用你在 Chrome 中已有的 Gemini 登录会话读取历史。首次使用时，根据提示授予 Gemini 网站访问权限即可。</p></div></details>
-<details><summary>可以在后台下载对话吗？<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>发起导出时选择 <strong>浏览器下载</strong>。文件准备期间请保持 Chrome 和导出流程开启。之后由 Chrome 在后台下载，你可以继续浏览；多个文件会打包为 ZIP。当前版本暂未开放自动备份。 <a href="/zh/automatic-gemini-chat-backup">查看后台下载指南</a>。</p></div></details>
-<details><summary>旧对话没有出现在列表中怎么办？<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>先确认工作台选中了正确的 Google 账号。如果 Google Takeout 归档中还有其他 Gemini 活动，导入原始 ZIP 后检查目录，再开始导出。若在线历史和归档都没有某段对话，扩展无法恢复它。 <a href="/zh/import-google-takeout-gemini">导入 Takeout ZIP</a>。</p></div></details>
-<details><summary>应该选哪种格式？<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>记笔记或做版本控制可选 Markdown；固定排版选 PDF；继续编辑选 Word；浏览器离线阅读选 HTML；需要程序处理则选 JSON。安装前就可以对比同一段对话的五种导出效果。 <a href="/zh/examples">打开五种导出示例</a>。</p></div></details>
-<details><summary>能保存图片和附件吗？<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>导出时开启附件下载，即可保存账号仍能访问的文件。过期链接或权限问题可能导致附件缺失。请检查导出报告，并让附件目录和文档保持原有的相对位置。</p></div></details>
-<details><summary>怎样更新已有的大型本地归档？<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>再次同步会话，刷新目录。重复导出时可以跳过已成功导出且未变化的对话，查看失败项并逐项重试。清理 Chrome 用户配置前，建议另存一份导出文件。</p></div></details></div></section>
-    <section class="final-cta wrap" aria-label="安装 Gemini Exporter"><h2>保存值得留下的对话</h2><a data-store-cta class="button button-primary" href="https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf?utm_source=otlfrosta.com&amp;utm_medium=website&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer">添加至 Chrome<span aria-hidden="true">↗</span></a></section>
+
+    <!-- Core Highlights Bento Grid -->
+    <section class="section-block section-surface" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">核心能力亮点</p>
+          <h2 id="features-title">全量保存 Gemini 历史、后台下载，以及真正好用的文档格式。</h2>
+          <p>专为动辄数百篇的长期对话库设计，而不是只能截一张长图的轻量脚本。</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Highlight 1: Full Gemini Preservation -->
+          <article class="bento-card bento-wide bento-featured">
+            <div class="bento-top">
+              <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M9 12h6"/></svg></div>
+              <span class="status-tag status-tag-blue">全量保存</span>
+            </div>
+            <h3>Gemini 全量历史保存</h3>
+            <p>告别逐篇手动复制。点击<strong>同步会话</strong>自动扫描当前 Gemini 账号可访问的全部对话，还能直接导入官方 <strong>Google Takeout ZIP</strong>，把网页端看不到的更早历史合并进同一个可搜索的工作台。</p>
+            <ul class="bento-list">
+              <li>支持全选批量导出，也可按标题、ID 或导出状态精准筛选</li>
+              <li>增量刷新机制：重复导出时自动跳过已导出且未变化的对话</li>
+              <li>完整保留代码块、表格、LaTeX 数学公式、生成图片及可访问附件</li>
+            </ul>
+            <a class="bento-link" href="/zh/export-all-gemini-chats">阅读批量全量导出指南 →</a>
+          </article>
+
+          <!-- Highlight 2: Background Downloads -->
+          <article class="bento-card bento-wide bento-featured" id="live-save">
+            <div class="bento-top">
+              <div class="bento-icon bento-icon-emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></div>
+              <span class="status-tag status-tag-emerald">后台下载</span>
+            </div>
+            <h3>省心的后台自动下载</h3>
+            <p>在工作台勾选对话、选择<strong>浏览器下载</strong>或授权的<strong>本地文件夹</strong>后点击导出。Chrome 会在后台接管下载交付，多篇对话与附件自动打包为一个整洁的 ZIP，期间你可以继续浏览其他页面。</p>
+            <ul class="bento-list">
+              <li>批量导出自动打包为单一 ZIP，保持文档与附件的相对路径</li>
+              <li>支持直写本地授权文件夹，适合大规模归档免解压直接查阅</li>
+              <li>逐篇记录已完成、有更新、失败状态，支持失败项一键重试</li>
+            </ul>
+            <p class="bento-note"><strong>版本说明（v2.1.1）：</strong>当前下载需由你手动发起；完全无人值守的「自动备份」功能本版本暂未开放，计划在后续版本中提供。</p>
+            <a class="bento-link" href="/zh/automatic-gemini-chat-backup">了解后台下载与归档更新 →</a>
+          </article>
+
+          <!-- Highlight 3: Google Takeout Merge -->
+          <article class="bento-card">
+            <div class="bento-top">
+              <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div>
+            </div>
+            <h3>Google Takeout 原始包导入</h3>
+            <p>无需手动解压，直接导入 Google Takeout 官方 ZIP，把原始归档转换成排版整洁的 PDF、Word、Markdown、HTML 或 JSON。</p>
+            <a class="bento-link" href="/zh/import-google-takeout-gemini">查看 Takeout 导入指南 →</a>
+          </article>
+
+          <!-- Highlight 4: Local Folder + Resume -->
+          <article class="bento-card">
+            <div class="bento-top">
+              <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg></div>
+            </div>
+            <h3>本地目录直写与断点重试</h3>
+            <p>授权硬盘上的任意文件夹直接写入文件，非常适合直接对接 Obsidian 笔记库、Git 仓库，或对大批量任务只重试失败项。</p>
+            <a class="bento-link" href="/zh/features#history">了解工作台管理能力 →</a>
+          </article>
+
+          <!-- Highlight 5: Quick Popup & Themes -->
+          <article class="bento-card">
+            <div class="bento-top">
+              <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            </div>
+            <h3>一键快捷导出 &amp; 双语主题</h3>
+            <p>只想保存眼前这一篇？点开浏览器右上角弹窗即可一键导出当前对话。内置中英双语界面以及浅色 / 深色主题切换。</p>
+            <a class="bento-link" href="/zh/features">浏览全部功能清单 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 5-Format Sample Explorer -->
+    <section class="section-block wrap" id="use-cases" aria-labelledby="formats-title">
+      <div class="section-head">
+        <p class="kicker">真实渲染输出 · v2.1.1</p>
+        <h2 id="formats-title">同一段对话，五种专业文件格式。</h2>
+        <p>切换下方标签，对比同一段包含数学公式、对比表格、Python 代码与附件的示例对话在五种格式下的真实导出效果。</p>
+      </div>
+
+      <div class="format-explorer" data-tabs>
+        <div class="format-tabs-bar">
+          <div class="format-tablist" role="tablist" aria-label="导出格式预览">
+            <button type="button" class="format-tab" role="tab" id="fmt-tab-pdf" aria-selected="true" aria-controls="fmt-panel-pdf" tabindex="0">PDF</button>
+            <button type="button" class="format-tab" role="tab" id="fmt-tab-md" aria-selected="false" aria-controls="fmt-panel-md" tabindex="-1">Markdown (.md)</button>
+            <button type="button" class="format-tab" role="tab" id="fmt-tab-docx" aria-selected="false" aria-controls="fmt-panel-docx" tabindex="-1">Word (.docx)</button>
+            <button type="button" class="format-tab" role="tab" id="fmt-tab-html" aria-selected="false" aria-controls="fmt-panel-html" tabindex="-1">HTML（离线）</button>
+            <button type="button" class="format-tab" role="tab" id="fmt-tab-json" aria-selected="false" aria-controls="fmt-panel-json" tabindex="-1">JSON</button>
+          </div>
+          <a class="text-link" href="/zh/examples">下载全部 5 种格式 + 附件包 →</a>
+        </div>
+
+        <!-- PDF Panel -->
+        <div class="format-panel" role="tabpanel" id="fmt-panel-pdf" aria-labelledby="fmt-tab-pdf">
+          <div class="format-meta">
+            <span class="file-chip file-pdf"><span class="file-fold" aria-hidden="true"></span><strong>PDF</strong></span>
+            <h3>本地 Typst 引擎排版 PDF</h3>
+            <p>内置 Typst WASM 编译器在浏览器本机直接排版生成，彻底告别浏览器打印截断，也无需上传任何云端转 PDF 服务。</p>
+            <ul class="format-specs">
+              <li>矢量级清晰排版，支持代码块高亮与专业数学公式渲染</li>
+              <li>表格与图片自动规范分页，阅读体验接近出版物</li>
+              <li>最适合分享、打印以及固定版式长期归档</li>
+            </ul>
+            <div class="format-actions">
+              <a class="btn btn-primary" href="/demo/solar-energy.pdf" target="_blank" rel="noopener noreferrer">打开示例 PDF ↗</a>
+              <a class="btn btn-secondary" href="/zh/export-gemini-chat-formats">格式选型指南</a>
+            </div>
+          </div>
+          <div class="format-preview-box">
+            <div class="format-preview-head"><span>solar-energy.pdf</span><span>Typst WASM · 本机渲染</span></div>
+            <a class="format-preview-pdf" href="/demo/solar-energy.pdf" target="_blank" rel="noopener noreferrer">
+              <img src="/demo/pdf-preview.png" width="840" height="1188" loading="lazy" alt="Gemini Exporter 导出的家用太阳能发电 PDF 示例首页">
+            </a>
+          </div>
+        </div>
+
+        <!-- Markdown Panel -->
+        <div class="format-panel" role="tabpanel" id="fmt-panel-md" aria-labelledby="fmt-tab-md" hidden>
+          <div class="format-meta">
+            <span class="file-chip file-md"><span class="file-fold" aria-hidden="true"></span><strong>Markdown</strong></span>
+            <h3>面向 Obsidian 与 Git 的纯净 Markdown</h3>
+            <p>带标准 YAML Frontmatter 元数据，完整保留 LaTeX 数学公式、GFM 表格、围栏代码块以及指向本地附件目录的相对路径。</p>
+            <ul class="format-specs">
+              <li>开箱即用适配 Obsidian、Notion、Logseq 和 VS Code</li>
+              <li>纯文本结构极易做全文检索与 Git 版本管理</li>
+              <li>剥离所有网页端按钮与噪点，只保留高质量对话正文</li>
+            </ul>
+            <div class="format-actions">
+              <a class="btn btn-primary" href="/demo/solar-energy.md" download>下载 .md 示例 ↓</a>
+              <a class="btn btn-secondary" href="/zh/examples">查看完整示例包</a>
+            </div>
+          </div>
+          <div class="format-preview-box">
+            <div class="format-preview-head"><span>solar-energy.md</span><span>UTF-8 · YAML Frontmatter</span></div>
+            <pre class="format-code">---
+title: "Solar energy at home"
+source: "gemini"
+exported_at: "2026-10-25"
+---
+
+## User
+Estimate daily solar output for a 6 kW rooftop array.
+
+## Gemini
+Daily energy generation can be estimated as:
+
+$$E_{\text{day}} = P_{\text{rated}} \times H_{\text{sun}} \times \eta$$
+
+| Season | Peak Sun Hours | Est. Output (kWh) |
+| ------ | -------------: | ----------------: |
+| Summer |           5.8  |              27.8 |
+| Winter |           2.6  |              12.5 |</pre>
+          </div>
+        </div>
+
+        <!-- Word Panel -->
+        <div class="format-panel" role="tabpanel" id="fmt-panel-docx" aria-labelledby="fmt-tab-docx" hidden>
+          <div class="format-meta">
+            <span class="file-chip file-docx"><span class="file-fold" aria-hidden="true"></span><strong>Word</strong></span>
+            <h3>原生可编辑 Microsoft Word (.docx)</h3>
+            <p>在本机直接构造标准 Office Open XML 文档，可在 Microsoft Word、WPS、Google Docs 或 LibreOffice 中无缝二次编辑。</p>
+            <ul class="format-specs">
+              <li>数学公式自动转为 Word 原生可编辑公式（OMML）</li>
+              <li>带样式的标题层级、边框表格与底纹代码块</li>
+              <li>图片直接内嵌于文档中，方便直接发给同事或导师审阅</li>
+            </ul>
+            <div class="format-actions">
+              <a class="btn btn-primary" href="/demo/solar-energy.docx" download>下载 .docx 示例 ↓</a>
+              <a class="btn btn-secondary" href="/zh/examples">查看完整示例包</a>
+            </div>
+          </div>
+          <div class="format-preview-box">
+            <div class="format-preview-head"><span>solar-energy.docx</span><span>Office Open XML · 本地生成</span></div>
+            <div class="format-doc-card">
+              <div class="format-doc-row"><strong>文档结构</strong><span>规范标题样式、对话角色标识与时间戳</span></div>
+              <div class="format-doc-row"><strong>数学公式</strong><span>转换为 Word 原生可编辑 OMML 公式</span></div>
+              <div class="format-doc-row"><strong>表格与代码</strong><span>原生边框表格与等宽底纹代码块</span></div>
+              <div class="format-doc-row"><strong>图片附件</strong><span>直接内嵌于 .docx 文件，单文件便携分享</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HTML Panel -->
+        <div class="format-panel" role="tabpanel" id="fmt-panel-html" aria-labelledby="fmt-tab-html" hidden>
+          <div class="format-meta">
+            <span class="file-chip file-html"><span class="file-fold" aria-hidden="true"></span><strong>HTML</strong></span>
+            <h3>完全离线的自包含 HTML</h3>
+            <p>无需联网，在任意现代浏览器中双击即可清爽阅读。与样式表及本地附件打包在同一目录中，路径稳定不失效。</p>
+            <ul class="format-specs">
+              <li>清爽无干扰的阅读版式，完整支持代码与公式展示</li>
+              <li>以 ZIP 打包交付，完整保留文档与图片的相对链接</li>
+              <li>不依赖任何外部 CDN 资源，断网环境照常打开</li>
+            </ul>
+            <div class="format-actions">
+              <a class="btn btn-primary" href="/demo/solar-energy-html.zip" download>下载 HTML ZIP ↓</a>
+              <a class="btn btn-secondary" href="/zh/examples">查看完整示例包</a>
+            </div>
+          </div>
+          <div class="format-preview-box">
+            <div class="format-preview-head"><span>solar-energy-html.zip</span><span>离线阅读归档包</span></div>
+            <div class="format-doc-card">
+              <div class="format-doc-row"><strong>对话主页面</strong><span>语义化 HTML5 文档，双击浏览器直开</span></div>
+              <div class="format-doc-row"><strong>assets/ 目录</strong><span>保存的图片与文件附件（相对路径引用）</span></div>
+              <div class="format-doc-row"><strong>离线兼容性</strong><span>兼容 Chrome、Safari、Firefox、Edge 等全部主流浏览器</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- JSON Panel -->
+        <div class="format-panel" role="tabpanel" id="fmt-panel-json" aria-labelledby="fmt-tab-json" hidden>
+          <div class="format-meta">
+            <span class="file-chip file-json"><span class="file-fold" aria-hidden="true"></span><strong>JSON</strong></span>
+            <h3>面向脚本与数据管线的结构化 JSON</h3>
+            <p>机器可读的标准结构化数据，清晰区分提问、回复、时间戳、元数据与附件索引，方便接入自建知识库或二次分析脚本。</p>
+            <ul class="format-specs">
+              <li>精确区分每轮对话的角色与内容块边界</li>
+              <li>适合构建本地 RAG 检索、全文索引或自定义转换脚本</li>
+              <li>直接从本地领域模型序列化输出，字段稳定清晰</li>
+            </ul>
+            <div class="format-actions">
+              <a class="btn btn-primary" href="/demo/solar-energy.json" download>下载 .json 示例 ↓</a>
+              <a class="btn btn-secondary" href="/zh/examples">查看完整示例包</a>
+            </div>
+          </div>
+          <div class="format-preview-box">
+            <div class="format-preview-head"><span>solar-energy.json</span><span>gemini-exporter-domain</span></div>
+            <pre class="format-code">{
+  "format": "gemini-exporter-domain",
+  "conversation": {
+    "index": {
+      "title": "Solar energy at home",
+      "platform": "gemini"
+    },
+    "turns": [
+      { "role": "user", "text": "Estimate daily solar output..." },
+      { "role": "model", "text": "Daily energy generation..." }
+    ]
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works (4-Step Workflow) -->
+    <section class="section-block section-surface" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head section-head-center">
+          <p class="kicker">四步上手</p>
+          <h2 id="how-title">几分钟把 Gemini 历史完整存回硬盘。</h2>
+          <p>无需配置 API 密钥，无需打开开发者控制台，也不用一篇篇复制粘贴。</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>安装并授权 Gemini</h3>
+            <p>从 Chrome 应用商店添加 Gemini Exporter，按提示授予 <code>gemini.google.com</code> 的可选网站访问权限。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>同步会话（+ Takeout）</h3>
+            <p>打开工作台点击<strong>同步会话</strong>建立完整目录；如有更早历史，可直接导入 Google Takeout 原始 ZIP 合并。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>选择格式与保存位置</h3>
+            <p>勾选单篇或全选历史，选择 PDF、Word、Markdown、HTML 或 JSON，并指定<strong>浏览器下载</strong>或<strong>本地文件夹</strong>。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>后台下载、永久掌控</h3>
+            <p>点击<strong>导出选中</strong>，保持 Chrome 开启即可在本地完成渲染并后台下载，任何失败项都可随时单独重试。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comprehensive SEO-Optimized Interactive FAQ -->
+    <section class="section-block wrap" id="faq" data-faq-root data-filter-group aria-labelledby="faq-title">
+      <div class="faq-wrap">
+        <div class="section-head">
+          <p class="kicker">常见问题 FAQ</p>
+          <h2 id="faq-title">安装前你可能关心的所有细节。</h2>
+          <p>关于纯本地隐私安全、全量导出、Google Takeout 补全、后台下载与五种导出格式的完整解答。</p>
+        </div>
+
+        <div class="faq-controls">
+          <div class="filter-pills" role="group" aria-label="按主题筛选常见问题">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">全部问题</button>
+            <button type="button" class="filter-pill" data-filter="privacy" aria-pressed="false">纯本地与隐私</button>
+            <button type="button" class="filter-pill" data-filter="history" aria-pressed="false">全量历史与 Takeout</button>
+            <button type="button" class="filter-pill" data-filter="download" aria-pressed="false">后台下载与更新</button>
+            <button type="button" class="filter-pill" data-filter="formats" aria-pressed="false">格式与图片附件</button>
+          </div>
+          <button type="button" class="faq-toggle-all" data-faq-toggle data-expand-label="展开全部" data-collapse-label="收起全部">展开全部</button>
+        </div>
+
+        <div class="faq-accordion">
+          <details class="faq-item" data-category="privacy" open>
+            <summary>所有操作真的都完全在本地完成吗？对话会上传到第三方服务器吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p><strong>是的，100% 在你的本机浏览器中完成。</strong>包括对话目录整理、Google Takeout ZIP 解析、内置 Typst WASM 本地 PDF 排版、Word/Markdown/HTML/JSON 生成与写入硬盘，全程不经过任何开发者运营的服务器。</p>
+              <p>扩展没有任何遥测统计或账号体系。读取在线历史和附件时，网络请求只直接发生在你的浏览器与 Google Gemini（或原文件宿主）之间。<a href="/zh/privacy">阅读完整扩展隐私政策</a>。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="history" open>
+            <summary>能一次性全量导出我所有的 Google Gemini 对话吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>可以。在登录了 Gemini 的 Chrome 用户配置中打开<strong>工作台</strong>，点击<strong>同步会话</strong>扫描当前账号可访问的全部对话，接着全选或按需筛选，选好格式后点击<strong>导出选中</strong>即可批量保存。</p>
+              <p>请注意：<strong>同步会话</strong>只负责建立本地目录，<strong>导出选中</strong>才会真正生成备份文件。<a href="/zh/export-all-gemini-chats">查看批量全量导出指南</a>。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="download">
+            <summary>后台下载是怎么工作的？当前版本支持无人值守的自动备份吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>在工作台选择<strong>浏览器下载</strong>并点击<strong>导出选中</strong>后，在文件本地准备期间保持 Chrome 与导出流程开启，随后 Chrome 会自动在后台完成下载，期间你可以照常浏览其他标签页；多篇对话会自动打包为一个 ZIP 文件。</p>
+              <p><strong>诚实说明：</strong>完全无人值守的定时/自动备份功能在<strong>当前 Chrome 商店发布版（v2.1.1）中暂未开放</strong>。目前每次导出需由你主动发起，并通过「跳过未变化的已导出对话」快速增量更新。<a href="/zh/automatic-gemini-chat-backup">查看后台下载指南</a>。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="privacy">
+            <summary>需要申请 Gemini API 密钥、注册新账号或付费订阅吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>不需要。Gemini Exporter 免费且采用 MIT 开源协议，直接复用你在 Chrome 中已登录的 Gemini 会话读取历史记录。首次使用时按提示授予 Gemini 网站访问权限即可，无 API 密钥、无登录门槛、无收费项。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="history">
+            <summary>如果更早的旧对话没有出现在在线列表里怎么办？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>先检查工作台是否处于正确的 Google 账号下。若部分早期对话已不在 Gemini 网页端显示，可前往 <strong>Google Takeout</strong> 导出 Gemini 应用活动压缩包，无需解压，直接在工作台导入原始 ZIP 即可将受支持的旧记录合并到同一目录中。</p>
+              <p>如果某段对话在在线历史与 Takeout 归档中均不存在，扩展无法凭空恢复。<a href="/zh/import-google-takeout-gemini">查看 Takeout 导入教程</a>。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="formats">
+            <summary>PDF、Word、Markdown、HTML、JSON 五种格式该怎么选？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>接入 Obsidian、Notion 或 Git 知识库选 <strong>Markdown</strong>；追求固定版式、打印或精美公式展示选 <strong>PDF</strong>；需要继续在 Office / WPS 中排版编辑选 <strong>Word (.docx)</strong>；想在浏览器直接离线阅读选 <strong>HTML</strong>；需要写脚本或做数据分析则选 <strong>JSON</strong>。</p>
+              <p>安装前即可直接对比同一段对话的五种真实导出文件。<a href="/zh/examples">打开五种导出示例</a>。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="formats">
+            <summary>LaTeX 数学公式、Markdown 表格、代码块和图片附件能完整保留吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>可以。受支持的数学公式（PDF 中由 Typst 原生渲染、Word 中转为可编辑 OMML 公式、Markdown 保留 LaTeX）、表格、围栏代码块、标题与列表都会准确保留。</p>
+              <p>导出时开启附件下载即可一并保存账号仍可访问的生成图片和上传文件。若源链接已过期或无权限，导出报告会明确列出提示，避免静默丢失。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="download">
+            <summary>「浏览器下载（ZIP）」和「保存到本地文件夹」有什么区别？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p><strong>浏览器下载</strong>最省事，适合快速导出单篇或将多篇对话打包成一个便携 ZIP；<strong>保存到本地文件夹</strong>则会直接把每篇文档与附件写入你授权的本地目录，非常适合数百篇对话的大规模归档，或直接写入 Obsidian 仓库而无需手动反复解压 ZIP。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="history">
+            <summary>以后有了新对话，怎样高效更新已有的大型本地归档？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>再次点击<strong>同步会话</strong>刷新目录，导出相同格式时勾选<strong>跳过已成功导出且未变化的对话</strong>，扩展就会只导出新增或有新回复的对话。若个别条目因网络波动失败，可在状态筛选中一键重试失败项。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="privacy">
+            <summary>为什么扩展需要申请 Chrome 的网站访问权限？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>浏览器扩展必须获得明确授权，才能在你的本机读取 <code>gemini.google.com</code> 的对话历史以及下载 Google 资源服务器上仍可访问的图片与附件。该权限为按需申请的可选权限，你可以随时在 <code>chrome://extensions</code> 中查看或撤销。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="history">
+            <summary>我有多个 Google 账号或 Chrome 用户配置，可以分别保存吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>可以。工作台会按 Google 账号隔离对话目录，不同账号的记录不会混在一起。建议在对应账号已登录的 Chrome 用户配置中使用扩展，体验最稳定。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="download">
+            <summary>除了 Chrome，还支持 Edge、Brave、Arc 等 Chromium 浏览器吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>Gemini Exporter 发布在 Chrome 应用商店，以桌面版 Google Chrome 为主要测试环境。大多数兼容 Chrome 商店的 Chromium 内核桌面浏览器（如 Microsoft Edge、Brave）通常也可安装使用，其中「保存到本地文件夹」依赖浏览器对 File System Access API 的支持。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="privacy">
+            <summary>卸载扩展或清理 Chrome 缓存后，我已经导出的文件会丢失吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>不会。已经保存到「下载」目录或本地文件夹的文档就是普通的硬盘文件，卸载扩展绝不会删除它们。但清理 Chrome 扩展存储会清空工作台内部的同步目录索引，因此在重置 Chrome 配置前请确保已完成导出。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="formats">
+            <summary>为什么打开带图片的 HTML 或 Markdown 前，建议先完整解压 ZIP？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>当对话包含图片或附件时，Markdown 与 HTML 文件会通过相对路径引用同级的附件目录。将整个 ZIP 解压到同一文件夹并保持目录结构不变，即可确保所有图片和附件在离线状态下正常显示。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="wrap" aria-label="安装 Gemini Exporter">
+      <div class="cta-banner">
+        <div>
+          <h2>把重要的 Gemini 对话，真正留在自己手里。</h2>
+          <p>免费、MIT 开源、100% 本地运行于 Chrome。现在就从单篇保存或全量归档开始。</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a data-store-cta class="btn btn-primary" href="https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf?utm_source=otlfrosta.com&amp;utm_medium=website&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer">添加至 Chrome<span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="/zh/guides">浏览使用指南</a>
+          <a class="btn btn-secondary" href="/zh/blog">阅读技术博客</a>
+        </div>
+      </div>
+    </section>
   </main>
+
   <footer class="footer product-footer wrap">
     <div class="product-footer-main">
       <a class="brand" href="/zh/"><img class="brand-icon" src="/assets/icon.png" width="28" height="28" alt=""><span>Gemini Exporter</span></a>
-      <div class="product-footer-links"><a href="/zh/features">功能</a><a href="/zh/examples">导出示例</a><a href="/zh/guides">使用指南</a><a href="/zh/blog">博客</a><a href="/zh/changelog">更新日志</a><a href="https://github.com/OTLFrostA/gemini-exporter" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/zh/privacy">扩展隐私政策</a><a href="/zh/website-privacy">官网隐私政策</a></div>
+      <div class="product-footer-links">
+        <a href="/zh/features">功能</a>
+        <a href="/zh/examples">导出示例</a>
+        <a href="/zh/guides">使用指南</a>
+        <a href="/zh/blog">博客</a>
+        <a href="/zh/changelog">更新日志</a>
+        <a href="https://github.com/OTLFrostA/gemini-exporter" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/zh/privacy">扩展隐私政策</a>
+        <a href="/zh/website-privacy">官网隐私政策</a>
+      </div>
     </div>
-    <div class="product-footer-meta"><span>独立开源项目，与 Google 无隶属关系。</span><button class="analytics-settings" type="button" data-analytics-settings hidden>统计偏好设置</button></div>
+    <div class="product-footer-meta">
+      <span>独立开源项目（MIT），与 Google 无隶属或背书关系。</span>
+      <button class="analytics-settings" type="button" data-analytics-settings hidden>统计偏好设置</button>
+    </div>
   </footer>
+
   <aside class="analytics-consent" data-analytics-consent hidden aria-label="可选的网站统计">
     <strong>可选的网站统计</strong>
     <p>是否允许 Google Analytics 使用统计 Cookie 记录网站访问和商店链接点击？此设置仅适用于官网，不涉及扩展或广告追踪。 <a href="/zh/website-privacy">查看隐私说明</a>。</p>
