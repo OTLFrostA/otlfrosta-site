@@ -1,5 +1,29 @@
 // Progressive interactive controls: tabs, category filters, FAQ expand/collapse, and lightbox.
 (() => {
+  const loadFetchPreview = async (el) => {
+    if (!el || el.dataset.loaded === "1") return;
+    const src = el.dataset.fetchPreview;
+    if (!src) return;
+    el.dataset.loaded = "1";
+    try {
+      const response = await fetch(src, { credentials: "omit" });
+      if (!response.ok) return;
+      const text = await response.text();
+      if (!text.trim()) return;
+      if (el.dataset.format === "json") {
+        try {
+          el.textContent = JSON.stringify(JSON.parse(text), null, 2);
+        } catch {
+          el.textContent = text;
+        }
+      } else {
+        el.textContent = text;
+      }
+    } catch {
+      // Keep the built-in fallback preview snippet when offline or blocked.
+    }
+  };
+
   const initTabs = (root) => {
     const tabs = [...root.querySelectorAll('[role="tab"]')];
     const panels = [...root.querySelectorAll('[role="tabpanel"]')];
@@ -13,7 +37,13 @@
         item.tabIndex = selected ? 0 : -1;
       }
       for (const panel of panels) {
-        panel.hidden = panel.id !== targetId;
+        const isTarget = panel.id === targetId;
+        panel.hidden = !isTarget;
+        if (isTarget) {
+          for (const preview of panel.querySelectorAll("[data-fetch-preview]")) {
+            void loadFetchPreview(preview);
+          }
+        }
       }
       if (moveFocus) tab.focus();
     };

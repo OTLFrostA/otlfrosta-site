@@ -112,8 +112,8 @@
   <header class="site-header product-header wrap" id="top">
     <a class="brand" href="/" aria-label="Gemini Exporter homepage"><img class="brand-icon" src="/assets/icon.png" width="32" height="32" alt=""><span>Gemini Exporter</span></a>
     <nav class="nav product-nav" aria-label="Main navigation">
-      <a href="/features">Features</a>
-      <a href="/examples">Examples</a>
+      <a href="#features">Features</a>
+      <a href="#use-cases">Examples</a>
       <a href="/guides">Guides</a>
       <a href="/blog">Blog</a>
       <a href="/changelog">Changelog</a>
@@ -135,7 +135,7 @@
           <p class="hero-lede">Bulk-archive your entire Google Gemini history, merge older Google Takeout ZIPs, and download clean PDF, Word, Markdown, HTML, or JSON files in the background — without ever sending a single conversation to a third-party server.</p>
           <div class="hero-cta-row">
             <a data-store-cta class="btn btn-primary" href="https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf?utm_source=otlfrosta.com&amp;utm_medium=website&amp;utm_campaign=hero" target="_blank" rel="noopener noreferrer">Add to Chrome — Free<span aria-hidden="true">↗</span></a>
-            <a class="btn btn-secondary" href="/examples">View Sample Exports →</a>
+            <a class="btn btn-secondary" href="#use-cases">Live Format Preview ↓</a>
           </div>
           <ul class="hero-trust-strip" aria-label="Core guarantees">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Zero server uploads</li>
@@ -324,72 +324,78 @@
       </div>
     </section>
 
-    <!-- Interactive 5-Format Sample Explorer -->
+    <!-- Interactive 5-Format Live Preview (Left Preview + Right Format Selectors) -->
     <section class="section-block wrap" id="use-cases" aria-labelledby="formats-title">
       <div class="section-head">
-        <p class="kicker">Real Renderer Output · v2.1.1</p>
+        <p class="kicker">Live Format Preview · Real v2.1.1 Output</p>
         <h2 id="formats-title">One conversation. Five production formats.</h2>
-        <p>Switch tabs below to inspect how Gemini Exporter turns the exact same conversation — complete with math formulas, comparison tables, Python code, and attachments — into five portable formats.</p>
+        <p>Click any format on the right to preview the exact output on the left — no downloads required. All five outputs come from the same synthetic conversation with math formulas, a comparison table, Python code, an image, and a CSV attachment.</p>
       </div>
 
-      <div class="format-explorer" data-tabs>
-        <div class="format-tabs-bar">
-          <div class="format-tablist" role="tablist" aria-label="Export file formats">
-            <button type="button" class="format-tab" role="tab" id="fmt-tab-pdf" aria-selected="true" aria-controls="fmt-panel-pdf" tabindex="0">PDF</button>
-            <button type="button" class="format-tab" role="tab" id="fmt-tab-md" aria-selected="false" aria-controls="fmt-panel-md" tabindex="-1">Markdown (.md)</button>
-            <button type="button" class="format-tab" role="tab" id="fmt-tab-docx" aria-selected="false" aria-controls="fmt-panel-docx" tabindex="-1">Word (.docx)</button>
-            <button type="button" class="format-tab" role="tab" id="fmt-tab-html" aria-selected="false" aria-controls="fmt-panel-html" tabindex="-1">HTML (Offline)</button>
-            <button type="button" class="format-tab" role="tab" id="fmt-tab-json" aria-selected="false" aria-controls="fmt-panel-json" tabindex="-1">JSON</button>
-          </div>
-          <a class="text-link" href="/examples">Download all 5 + assets →</a>
-        </div>
-
-        <!-- PDF Panel -->
-        <div class="format-panel" role="tabpanel" id="fmt-panel-pdf" aria-labelledby="fmt-tab-pdf">
-          <div class="format-meta">
-            <span class="file-chip file-pdf"><span class="file-fold" aria-hidden="true"></span><strong>PDF</strong></span>
-            <h3>Publication-grade local PDF</h3>
-            <p>Compiled locally in your browser with the embedded Typst WASM engine — no browser print-dialog clipping, no cloud PDF service.</p>
-            <ul class="format-specs">
-              <li>Crisp vector typography, code syntax blocks, and native math layout</li>
-              <li>Tables and embedded images stay cleanly paginated</li>
-              <li>Best for sharing, printing, and long-term fixed-layout archiving</li>
-            </ul>
-            <div class="format-actions">
-              <a class="btn btn-primary" href="/demo/solar-energy.pdf" target="_blank" rel="noopener noreferrer">Open Sample PDF ↗</a>
-              <a class="btn btn-secondary" href="/export-gemini-chat-formats">Compare formats</a>
+      <div class="examples-stage" data-tabs>
+        <!-- Left Column: Live Interactive Preview Panels -->
+        <div class="examples-preview-col">
+          <!-- PDF Preview -->
+          <div class="examples-panel" role="tabpanel" id="fmt-panel-pdf" aria-labelledby="fmt-tab-pdf">
+            <div class="examples-panel-bar">
+              <span class="examples-panel-file"><span class="file-chip file-pdf"><span class="file-fold" aria-hidden="true"></span><strong>PDF</strong></span> solar-energy.pdf</span>
+              <a class="examples-raw-link" href="/demo/solar-energy.pdf" target="_blank" rel="noopener noreferrer">Open full PDF ↗</a>
             </div>
-          </div>
-          <div class="format-preview-box">
-            <div class="format-preview-head"><span>solar-energy.pdf</span><span>Typst WASM · Local render</span></div>
-            <a class="format-preview-pdf" href="/demo/solar-energy.pdf" target="_blank" rel="noopener noreferrer">
+            <a class="examples-pdf-body" href="/demo/pdf-preview.png" data-lightbox data-lightbox-title="solar-energy.pdf — Locally compiled with Typst WASM" aria-label="Zoom PDF first page preview">
               <img src="/demo/pdf-preview.png" width="840" height="1188" loading="lazy" alt="Actual first page of the Solar energy at home PDF exported by Gemini Exporter">
+              <span class="stage-zoom-hint">Click to zoom ↗</span>
             </a>
+            <div class="examples-panel-foot">Compiled locally in Chrome via Typst WASM — vector typography, native math layout, and clean pagination.</div>
           </div>
-        </div>
 
-        <!-- Markdown Panel -->
-        <div class="format-panel" role="tabpanel" id="fmt-panel-md" aria-labelledby="fmt-tab-md" hidden>
-          <div class="format-meta">
-            <span class="file-chip file-md"><span class="file-fold" aria-hidden="true"></span><strong>Markdown</strong></span>
-            <h3>Clean Markdown for Obsidian &amp; Git</h3>
-            <p>Plain-text files with structured YAML frontmatter, preserved LaTeX equations, GFM tables, fenced code blocks, and relative links to downloaded assets.</p>
-            <ul class="format-specs">
-              <li>Works out of the box with Obsidian, Notion, Logseq, and VS Code</li>
-              <li>Diff-friendly plain text ideal for Git-tracked knowledge bases</li>
-              <li>Zero telemetry noise or UI clutter from the Gemini web page</li>
-            </ul>
-            <div class="format-actions">
-              <a class="btn btn-primary" href="/demo/solar-energy.md" download>Download .md ↓</a>
-              <a class="btn btn-secondary" href="/examples">View full bundle</a>
+          <!-- Word Preview -->
+          <div class="examples-panel" role="tabpanel" id="fmt-panel-docx" aria-labelledby="fmt-tab-docx" hidden>
+            <div class="examples-panel-bar">
+              <span class="examples-panel-file"><span class="file-chip file-docx"><span class="file-fold" aria-hidden="true"></span><strong>Word</strong></span> solar-energy.docx</span>
+              <a class="examples-raw-link" href="/demo/solar-energy.docx" download>Raw .docx ↓</a>
             </div>
+            <div class="examples-sheet-wrap">
+              <div class="examples-sheet">
+                <div class="examples-sheet-head">
+                  <h3>Solar energy at home</h3>
+                  <span>Word (.docx) · Native OMML equations &amp; embedded images</span>
+                </div>
+                <div>
+                  <span class="examples-turn-label">User</span>
+                  <p>Estimate daily solar output for a 6 kW rooftop array, compare summer vs. winter, and include a quick Python calculation.</p>
+                </div>
+                <div>
+                  <span class="examples-turn-label is-model">Gemini</span>
+                  <p>Daily electricity generation is estimated from rated capacity, peak sun hours, and system efficiency:</p>
+                  <div class="examples-math-box">E<sub>day</sub> = P<sub>rated</sub> × H<sub>sun</sub> × η</div>
+                </div>
+                <table class="examples-table">
+                  <thead><tr><th>Season</th><th>Peak Sun Hours</th><th>Est. Daily Output</th></tr></thead>
+                  <tbody>
+                    <tr><td>Summer</td><td>5.8 h</td><td>27.8 kWh</td></tr>
+                    <tr><td>Winter</td><td>2.6 h</td><td>12.5 kWh</td></tr>
+                  </tbody>
+                </table>
+                <pre class="examples-mini-code">def daily_energy(rated_kw, sun_hours, efficiency=0.80):
+    return round(rated_kw * sun_hours * efficiency, 2)</pre>
+                <div class="examples-attachments">
+                  <span class="examples-attachment-chip">Embedded image: solar-curve.png</span>
+                  <span class="examples-attachment-chip">Linked asset: solar-data.csv</span>
+                </div>
+              </div>
+            </div>
+            <div class="examples-panel-foot">Native Office Open XML (.docx) built locally — editable in Microsoft Word, Google Docs, and LibreOffice.</div>
           </div>
-          <div class="format-preview-box">
-            <div class="format-preview-head"><span>solar-energy.md</span><span>UTF-8 · YAML Frontmatter</span></div>
-            <pre class="format-code">---
+
+          <!-- Markdown Live Source Preview -->
+          <div class="examples-panel" role="tabpanel" id="fmt-panel-md" aria-labelledby="fmt-tab-md" hidden>
+            <div class="examples-panel-bar">
+              <span class="examples-panel-file"><span class="file-chip file-md"><span class="file-fold" aria-hidden="true"></span><strong>Markdown</strong></span> solar-energy.md</span>
+              <a class="examples-raw-link" href="/demo/solar-energy.md" target="_blank" rel="noopener noreferrer">Raw .md ↗</a>
+            </div>
+            <pre class="examples-code-body" data-fetch-preview="/demo/solar-energy.md">---
 title: "Solar energy at home"
 source: "gemini"
-exported_at: "2026-10-25"
 ---
 
 ## User
@@ -404,81 +410,47 @@ $$E_{\text{day}} = P_{\text{rated}} \times H_{\text{sun}} \times \eta$$
 | ------ | -------------: | ----------------: |
 | Summer |           5.8  |              27.8 |
 | Winter |           2.6  |              12.5 |</pre>
+            <div class="examples-panel-foot">Live source of the actual v2.1.1 Markdown export — ready for Obsidian, Notion, Logseq, and Git.</div>
           </div>
-        </div>
 
-        <!-- Word Panel -->
-        <div class="format-panel" role="tabpanel" id="fmt-panel-docx" aria-labelledby="fmt-tab-docx" hidden>
-          <div class="format-meta">
-            <span class="file-chip file-docx"><span class="file-fold" aria-hidden="true"></span><strong>Word</strong></span>
-            <h3>Editable Microsoft Word (.docx)</h3>
-            <p>Native Office Open XML documents built locally so you can edit drafts, reports, and study notes directly in Word, Google Docs, or LibreOffice.</p>
-            <ul class="format-specs">
-              <li>Native editable equations (OMML), styled headings, and clean tables</li>
-              <li>Embedded images and monospace code blocks ready for collaboration</li>
-              <li>Ideal for turning AI research into team deliverables</li>
-            </ul>
-            <div class="format-actions">
-              <a class="btn btn-primary" href="/demo/solar-energy.docx" download>Download .docx ↓</a>
-              <a class="btn btn-secondary" href="/examples">View full bundle</a>
+          <!-- HTML Reader Preview -->
+          <div class="examples-panel" role="tabpanel" id="fmt-panel-html" aria-labelledby="fmt-tab-html" hidden>
+            <div class="examples-panel-bar">
+              <span class="examples-panel-file"><span class="file-chip file-html"><span class="file-fold" aria-hidden="true"></span><strong>HTML</strong></span> solar-energy.html (offline)</span>
+              <a class="examples-raw-link" href="/demo/solar-energy-html.zip" download>Raw HTML ZIP ↓</a>
             </div>
-          </div>
-          <div class="format-preview-box">
-            <div class="format-preview-head"><span>solar-energy.docx</span><span>Office Open XML · Local build</span></div>
-            <div class="format-doc-card">
-              <div class="format-doc-row"><strong>Document structure</strong><span>Styled headings, turn labels &amp; timestamps</span></div>
-              <div class="format-doc-row"><strong>Math formulas</strong><span>Converted to native Word OMML equations</span></div>
-              <div class="format-doc-row"><strong>Tables &amp; code</strong><span>Native bordered tables &amp; shaded code blocks</span></div>
-              <div class="format-doc-row"><strong>Attachments</strong><span>Images embedded directly inside the .docx</span></div>
+            <div class="examples-sheet-wrap">
+              <div class="examples-sheet">
+                <div class="examples-sheet-head">
+                  <h3>Solar energy at home</h3>
+                  <span>Self-contained HTML5 · Zero external CDN dependencies</span>
+                </div>
+                <div>
+                  <span class="examples-turn-label">User</span>
+                  <p>Estimate daily solar output for a 6 kW rooftop array, compare summer vs. winter, and include a quick Python calculation.</p>
+                </div>
+                <div>
+                  <span class="examples-turn-label is-model">Gemini</span>
+                  <p>Using local KaTeX styling and semantic tables, your conversation opens cleanly offline in Chrome, Safari, Firefox, or Edge:</p>
+                  <div class="examples-math-box">E<sub>day</sub> = 6 kW × 5.8 h × 0.80 = 27.84 kWh/day</div>
+                </div>
+                <pre class="examples-mini-code">print(daily_energy(6.0, 5.8))  # 27.84 kWh</pre>
+                <div class="examples-attachments">
+                  <span class="examples-attachment-chip">assets/solar-curve.png</span>
+                  <span class="examples-attachment-chip">assets/solar-data.csv</span>
+                </div>
+              </div>
             </div>
+            <div class="examples-panel-foot">Delivered with local CSS and relative asset paths so the conversation stays readable completely offline.</div>
           </div>
-        </div>
 
-        <!-- HTML Panel -->
-        <div class="format-panel" role="tabpanel" id="fmt-panel-html" aria-labelledby="fmt-tab-html" hidden>
-          <div class="format-meta">
-            <span class="file-chip file-html"><span class="file-fold" aria-hidden="true"></span><strong>HTML</strong></span>
-            <h3>Self-contained offline HTML</h3>
-            <p>Readable in any browser without an internet connection. Packaged with local stylesheets and relative links to your saved images and files.</p>
-            <ul class="format-specs">
-              <li>Clean, distraction-free reading layout with syntax &amp; math styling</li>
-              <li>Delivered as a portable ZIP so relative asset links never break</li>
-              <li>Zero external CDN dependencies when opened offline</li>
-            </ul>
-            <div class="format-actions">
-              <a class="btn btn-primary" href="/demo/solar-energy-html.zip" download>Download HTML ZIP ↓</a>
-              <a class="btn btn-secondary" href="/examples">View full bundle</a>
+          <!-- JSON Live Source Preview -->
+          <div class="examples-panel" role="tabpanel" id="fmt-panel-json" aria-labelledby="fmt-tab-json" hidden>
+            <div class="examples-panel-bar">
+              <span class="examples-panel-file"><span class="file-chip file-json"><span class="file-fold" aria-hidden="true"></span><strong>JSON</strong></span> solar-energy.json</span>
+              <a class="examples-raw-link" href="/demo/solar-energy.json" target="_blank" rel="noopener noreferrer">Raw .json ↗</a>
             </div>
-          </div>
-          <div class="format-preview-box">
-            <div class="format-preview-head"><span>solar-energy-html.zip</span><span>Offline bundle</span></div>
-            <div class="format-doc-card">
-              <div class="format-doc-row"><strong>index / chat.html</strong><span>Semantic HTML5 conversation document</span></div>
-              <div class="format-doc-row"><strong>assets/</strong><span>Downloaded images &amp; attached files (relative paths)</span></div>
-              <div class="format-doc-row"><strong>Offline fidelity</strong><span>Opens cleanly in Chrome, Safari, Firefox, or Edge</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- JSON Panel -->
-        <div class="format-panel" role="tabpanel" id="fmt-panel-json" aria-labelledby="fmt-tab-json" hidden>
-          <div class="format-meta">
-            <span class="file-chip file-json"><span class="file-fold" aria-hidden="true"></span><strong>JSON</strong></span>
-            <h3>Structured JSON for scripts &amp; pipelines</h3>
-            <p>Machine-readable conversation schema preserving turn boundaries, roles, timestamps, metadata, and resource references for custom indexing or analysis.</p>
-            <ul class="format-specs">
-              <li>Clean separation between user prompts, assistant replies, and assets</li>
-              <li>Ideal for RAG pipelines, custom search, or data migration scripts</li>
-              <li>Deterministic structure generated directly from the local domain model</li>
-            </ul>
-            <div class="format-actions">
-              <a class="btn btn-primary" href="/demo/solar-energy.json" download>Download .json ↓</a>
-              <a class="btn btn-secondary" href="/examples">View full bundle</a>
-            </div>
-          </div>
-          <div class="format-preview-box">
-            <div class="format-preview-head"><span>solar-energy.json</span><span>gemini-exporter-domain</span></div>
-            <pre class="format-code">{
+            <pre class="examples-code-body" data-fetch-preview="/demo/solar-energy.json" data-format="json">{
   "format": "gemini-exporter-domain",
   "conversation": {
     "index": {
@@ -491,7 +463,49 @@ $$E_{\text{day}} = P_{\text{rated}} \times H_{\text{sun}} \times \eta$$
     ]
   }
 }</pre>
+            <div class="examples-panel-foot">Live pretty-printed JSON from the v2.1.1 renderer — structured turns, metadata, and resource links for scripts &amp; RAG pipelines.</div>
           </div>
+        </div>
+
+        <!-- Right Column: 5 Interactive Format Selector Cards -->
+        <div class="examples-copy-col">
+          <p class="kicker">Click to Preview</p>
+          <h3>Solar energy at home</h3>
+          <p class="section-lead">Compare how the exact same Gemini chat renders across all five formats — switch anytime without downloading a single file.</p>
+
+          <div class="examples-selector-grid" role="tablist" aria-label="Select export format to preview">
+            <button type="button" class="examples-selector" role="tab" id="fmt-tab-pdf" aria-selected="true" aria-controls="fmt-panel-pdf" tabindex="0">
+              <span class="file-chip file-pdf"><span class="file-fold" aria-hidden="true"></span><strong>PDF</strong></span>
+              <span class="examples-selector-label"><span>Typst PDF</span><span aria-hidden="true">→</span></span>
+              <span class="examples-selector-desc">Fixed-layout sharing with crisp math &amp; pagination.</span>
+            </button>
+
+            <button type="button" class="examples-selector" role="tab" id="fmt-tab-docx" aria-selected="false" aria-controls="fmt-panel-docx" tabindex="-1">
+              <span class="file-chip file-docx"><span class="file-fold" aria-hidden="true"></span><strong>Word</strong></span>
+              <span class="examples-selector-label"><span>Word (.docx)</span><span aria-hidden="true">→</span></span>
+              <span class="examples-selector-desc">Editable Office document with native equations.</span>
+            </button>
+
+            <button type="button" class="examples-selector" role="tab" id="fmt-tab-md" aria-selected="false" aria-controls="fmt-panel-md" tabindex="-1">
+              <span class="file-chip file-md"><span class="file-fold" aria-hidden="true"></span><strong>Markdown</strong></span>
+              <span class="examples-selector-label"><span>Markdown (.md)</span><span aria-hidden="true">→</span></span>
+              <span class="examples-selector-desc">Live source with YAML frontmatter for Obsidian &amp; Git.</span>
+            </button>
+
+            <button type="button" class="examples-selector" role="tab" id="fmt-tab-html" aria-selected="false" aria-controls="fmt-panel-html" tabindex="-1">
+              <span class="file-chip file-html"><span class="file-fold" aria-hidden="true"></span><strong>HTML</strong></span>
+              <span class="examples-selector-label"><span>Offline HTML</span><span aria-hidden="true">→</span></span>
+              <span class="examples-selector-desc">Distraction-free offline reading in any browser.</span>
+            </button>
+
+            <button type="button" class="examples-selector" role="tab" id="fmt-tab-json" aria-selected="false" aria-controls="fmt-panel-json" tabindex="-1">
+              <span class="file-chip file-json"><span class="file-fold" aria-hidden="true"></span><strong>JSON</strong></span>
+              <span class="examples-selector-label"><span>Structured JSON</span><span aria-hidden="true">→</span></span>
+              <span class="examples-selector-desc">Live pretty-printed schema for scripts &amp; RAG pipelines.</span>
+            </button>
+          </div>
+
+          <p class="examples-bundle-note">Want to inspect all five files together? Read the <a href="/export-gemini-chat-formats">format comparison guide</a> or <a href="/demo/solar-energy.zip" download>get the optional sample ZIP</a>.</p>
         </div>
       </div>
     </section>
