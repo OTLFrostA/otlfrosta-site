@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Export all your Google Gemini chats 100% locally in Chrome. Bulk save full history, import Google Takeout, download in the background as PDF, Word, Markdown, HTML or JSON — free, open-source, zero server uploads.">
+  <meta name="description" content="Export all your Google Gemini chats 100% locally in Chrome — even beyond Gemini's web sidebar limit. Combine Sync All + Google Takeout ZIP, save to Obsidian or local folders as PDF, Word, Markdown, HTML or JSON.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://otlfrosta.com/">
   <link rel="icon" href="/assets/icon.png" type="image/png" sizes="128x128">
@@ -95,10 +95,26 @@
           },
           {
             "@type": "Question",
+            "name": "How can Gemini Exporter manage more conversations than Gemini's web sidebar displays?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gemini's web sidebar only displays a limited window of recent chats. Gemini Exporter uses a composite data source architecture that combines live Sync All scans, official Google Takeout ZIP imports, and persistent local Workbench snapshots in one searchable catalog — letting you find, manage, and export older conversations beyond the web UI display limit."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "How do I recover or include older Gemini chats using Google Takeout?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Export your Gemini Apps Activity from Google Takeout as a ZIP, then import that original ZIP directly into the Gemini Exporter Workbench without unzipping it. Matching conversations are merged into your local catalog so you can search and export them alongside live history."
+              "text": "Export your Gemini Apps Activity from Google Takeout as a ZIP, then import that original ZIP directly into the Gemini Exporter Workbench without unzipping it. Follow up with Sync All to merge live chats and upgrade derived titles from online metadata."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I export Gemini chats to Obsidian or compile PDFs locally without font issues?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For Obsidian, Notion, or Git, choose Markdown (.md) and Save to local folder to write clean YAML frontmatter, LaTeX math, and relative asset folders straight into your vault. For PDF, the embedded Typst WASM engine compiles locally using bundled offline fonts — no system font permissions, no print clipping, and no cloud converter."
             }
           }
         ]
@@ -258,20 +274,20 @@
         </div>
 
         <div class="bento-grid">
-          <!-- Highlight 1: Full Gemini Preservation -->
+          <!-- Highlight 1: Composite Data Sources Beyond Web UI Limit -->
           <article class="bento-card bento-wide bento-featured">
             <div class="bento-top">
               <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M9 12h6"/></svg></div>
-              <span class="status-tag status-tag-blue">Full Archive</span>
+              <span class="status-tag status-tag-blue">Composite Data Sources</span>
             </div>
-            <h3>Full Gemini History Preservation</h3>
-            <p>Stop exporting chats one by one. Run <strong>Sync All</strong> to index every conversation accessible to your signed-in Gemini account, then merge older chats from an official <strong>Google Takeout ZIP</strong> into the exact same searchable Workbench.</p>
+            <h3>Manage History Beyond Gemini's Web UI Limit</h3>
+            <p>Gemini's web sidebar stops listing older chats once your history grows. Gemini Exporter combines <strong>Sync All</strong> online discovery, <strong>Google Takeout ZIP</strong> imports, and persistent local snapshots into one searchable Workbench — so you can organize and export your entire archive, not just what fits in the sidebar.</p>
             <ul class="bento-list">
-              <li>Batch-select hundreds of conversations or filter by title and export status</li>
-              <li>Incremental refresh: skip already exported, unchanged chats on repeat runs</li>
-              <li>Preserves code blocks, tables, LaTeX math, generated images &amp; accessible attachments</li>
+              <li>Unified catalog merges live Gemini history with raw Google Takeout ZIPs (no unzipping)</li>
+              <li>Previously synced chats stay in your local catalog even if a later scan stops listing them</li>
+              <li>Incremental <strong>Skip exported</strong> refresh updates 500+ chat libraries in seconds</li>
             </ul>
-            <a class="bento-link" href="/export-all-gemini-chats">Read the full bulk-export guide →</a>
+            <a class="bento-link" href="/import-google-takeout-gemini">Step-by-step Takeout + Sync tutorial →</a>
           </article>
 
           <!-- Highlight 2: Background Downloads (Honest about auto-backup status) -->
@@ -284,41 +300,41 @@
             <p>Pick your conversations, choose <strong>Browser download</strong> or an authorized <strong>Local folder</strong>, and start the batch. Chrome handles download delivery in the background while you continue working in other tabs — bundling multi-file exports into one clean ZIP.</p>
             <ul class="bento-list">
               <li>Automatic ZIP bundling for multi-conversation batches with linked assets</li>
-              <li>Direct local-folder writing lets you inspect individual files without unzipping</li>
-              <li>Per-chat status tracking (completed, changed, failed) with one-click retry</li>
+              <li>Direct local-folder writing avoids in-memory ZIP bottlenecks on huge libraries</li>
+              <li>Per-chat status tracking (completed, changed, failed, 404 attachment report) with retry</li>
             </ul>
             <p class="bento-note"><strong>Release note (v2.1.1):</strong> Exports are user-initiated. Fully unattended automatic backup is not yet open in the current Chrome Web Store release and is planned for a future version.</p>
             <a class="bento-link" href="/automatic-gemini-chat-backup">See how background downloads work →</a>
           </article>
 
-          <!-- Highlight 3: Google Takeout Merge -->
+          <!-- Highlight 3: Local Typst PDF & Native Word Math -->
           <article class="bento-card">
             <div class="bento-top">
-              <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div>
+              <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
             </div>
-            <h3>Google Takeout ZIP Import</h3>
-            <p>Drop in an original Google Takeout archive without extracting it first. Convert raw Takeout activity into readable PDF, Word, Markdown, HTML, or JSON alongside live chats.</p>
-            <a class="bento-link" href="/import-google-takeout-gemini">Import Takeout guide →</a>
+            <h3>Local Typst PDF &amp; Native Word Math</h3>
+            <p>PDFs compile locally via embedded Typst WASM with bundled offline fonts — zero print clipping, zero cloud upload. Word (.docx) converts LaTeX into native editable OMML equations.</p>
+            <a class="bento-link" href="/export-gemini-chat-formats">Compare all 5 formats →</a>
           </article>
 
-          <!-- Highlight 4: Local Folder + Resume -->
+          <!-- Highlight 4: Obsidian / Local Folder Direct Write -->
           <article class="bento-card">
             <div class="bento-top">
               <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg></div>
             </div>
-            <h3>Local Folder &amp; Large-Batch Resume</h3>
-            <p>Authorize a folder on your disk for direct writes. Ideal for Obsidian vaults, Git repositories, or large libraries where you want to retry only failed or updated chats.</p>
-            <a class="bento-link" href="/features#history">Explore Workbench tools →</a>
+            <h3>Obsidian-Ready Local Folder Write</h3>
+            <p>Authorize a folder on your disk to write clean YAML-frontmatter Markdown and relative <code>assets/</code> folders straight into an Obsidian vault, Logseq graph, or Git repository.</p>
+            <a class="bento-link" href="/export-all-gemini-chats">Bulk export guide →</a>
           </article>
 
-          <!-- Highlight 5: Quick Popup & Themes -->
+          <!-- Highlight 5: Quick Popup, Multi-Account & Bilingual -->
           <article class="bento-card">
             <div class="bento-top">
               <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
             </div>
-            <h3>1-Click Popup &amp; Bilingual UI</h3>
-            <p>Need just one conversation? Save the active chat directly from the toolbar popup. Includes English &amp; Simplified Chinese UI and light/dark themes.</p>
-            <a class="bento-link" href="/features">See all features →</a>
+            <h3>1-Click Popup &amp; Multi-Account Isolation</h3>
+            <p>Export the open chat in one click from the toolbar popup, or isolate multiple Google accounts cleanly in the Workbench. Includes English &amp; Chinese UI and light/dark themes.</p>
+            <a class="bento-link" href="#use-cases">Preview formats below →</a>
           </article>
         </div>
       </div>
@@ -658,6 +674,36 @@ $$E_{\text{day}} = P_{\text{rated}} \times H_{\text{sun}} \times \eta$$
             <summary>What happens to my exported files if I uninstall the extension or clear Chrome data?<span class="faq-plus" aria-hidden="true">+</span></summary>
             <div class="faq-answer">
               <p>Any files you already exported to your Downloads folder or an authorized local folder are regular files on your hard drive — uninstalling the extension never deletes them. However, clearing Chrome's extension storage will remove the Workbench's internal sync catalog, so always export your files to disk before wiping a Chrome profile.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="history">
+            <summary>How can Gemini Exporter manage more chats than Gemini's web sidebar displays?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>Gemini's web UI only displays a limited window of recent conversations in the sidebar. Gemini Exporter uses a <strong>composite data source</strong> model: it combines online <strong>Sync All</strong> scans with official <strong>Google Takeout ZIP</strong> imports and persistent local Workbench records.</p>
+              <p>Because you manually export a Takeout ZIP from Google and load it locally into the Workbench, conversations that fell off the web sidebar remain searchable, filterable, and exportable alongside your latest chats. <a href="/import-google-takeout-gemini">Follow the step-by-step Takeout + Sync tutorial</a>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="formats">
+            <summary>How do I export Gemini conversations into Obsidian, Notion, or Logseq?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>Select <strong>Markdown (.md)</strong> in the Workbench and choose <strong>Save to local folder</strong>, then authorize your Obsidian vault or notes folder. Each conversation is written with clean YAML frontmatter, preserved LaTeX math, GFM tables, fenced code blocks, and relative links to downloaded images in <code>assets/</code>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="formats">
+            <summary>How does PDF export avoid browser print cutoffs? Does it need access to my installed fonts?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>Instead of screenshotting or triggering Chrome's print dialog (which often clips equations and tables), Gemini Exporter compiles PDFs locally using an embedded <strong>Typst WASM</strong> engine with <strong>bundled offline fonts</strong>. You do not need to grant system font access, and no text ever leaves your device.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="history">
+            <summary>What if a chat is deleted on Gemini later — or I have 500+ chats to back up?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>Previously synced local conversations are not automatically removed just because a later online scan stops finding them. If Gemini reports a chat was deleted at the source, an available local snapshot can still be exported (marked as exported from local).</p>
+              <p>For very large archives (500+ chats), choose <strong>Save to local folder</strong> rather than in-memory browser ZIP packaging, and keep <strong>Skip exported</strong> enabled for fast incremental updates.</p>
             </div>
           </details>
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="100% 本地运行的免费开源 Chrome 扩展：全量保存 Google Gemini 历史对话、导入 Google Takeout 归档、后台自动下载 PDF、Word、Markdown、HTML 或 JSON，零服务器上传。">
+  <meta name="description" content="100% 本地运行的免费开源 Chrome 扩展：通过在线同步 + Google Takeout 复合数据源突破 Gemini 网页端显示上限，支持直写 Obsidian 本地目录与后台下载 PDF、Word、Markdown、HTML 或 JSON。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://otlfrosta.com/zh/">
   <link rel="icon" href="/assets/icon.png" type="image/png" sizes="128x128">
@@ -95,10 +95,26 @@
           },
           {
             "@type": "Question",
+            "name": "为什么 Gemini Exporter 能管理超过 Gemini 网页侧边栏显示上限的对话？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gemini 网页侧边栏仅展示有限数量的近期对话。Gemini Exporter 采用复合数据源架构，将「同步会话」在线扫描、手动导入的 Google Takeout 原始 ZIP 以及本地持久化目录合流到同一个工作台，让你能搜索、管理并导出远超网页端显示上限的早期历史对话。"
+            }
+          },
+          {
+            "@type": "Question",
             "name": "网页端看不到的更早对话，怎么通过 Google Takeout 补全？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "从 Google Takeout 导出 Gemini 应用活动压缩包后，无需解压，直接在工作台导入原始 ZIP 文件即可。受支持的旧对话会合并到本地目录中，与在线历史一起搜索和批量导出。"
+              "text": "从 Google Takeout 导出 Gemini 应用活动压缩包后，无需解压，直接在工作台导入原始 ZIP 文件，再点击「同步会话」即可与在线历史合流并升级标题，一起搜索和批量导出。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何把 Gemini 对话直接导出到 Obsidian？本地 PDF 排版需要系统字体权限吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "导出到 Obsidian 或 Git 知识库时，只需选择 Markdown (.md) 与「保存到本地文件夹」并授权笔记库目录，即可直写带 YAML Frontmatter、LaTeX 公式与相对路径附件的文件。PDF 则由内置 Typst WASM 引擎搭配离线字体在本机编译，无需读取系统字体，也不经过任何云端转换服务。"
             }
           }
         ]
@@ -258,20 +274,20 @@
         </div>
 
         <div class="bento-grid">
-          <!-- Highlight 1: Full Gemini Preservation -->
+          <!-- Highlight 1: Composite Data Sources Beyond Web UI Limit -->
           <article class="bento-card bento-wide bento-featured">
             <div class="bento-top">
               <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M9 12h6"/></svg></div>
-              <span class="status-tag status-tag-blue">全量保存</span>
+              <span class="status-tag status-tag-blue">复合数据源</span>
             </div>
-            <h3>Gemini 全量历史保存</h3>
-            <p>告别逐篇手动复制。点击<strong>同步会话</strong>自动扫描当前 Gemini 账号可访问的全部对话，还能直接导入官方 <strong>Google Takeout ZIP</strong>，把网页端看不到的更早历史合并进同一个可搜索的工作台。</p>
+            <h3>突破 Gemini 网页上限的全量历史管理</h3>
+            <p>对话一多，Gemini 网页侧边栏就不再显示早期记录。Gemini Exporter 通过<strong>复合数据源</strong>，把<strong>同步会话</strong>在线扫描、手动导入的 <strong>Google Takeout ZIP</strong> 以及本地持久化快照合流到同一个可搜索工作台，让你轻松管理并导出远超 Web UI 显示上限的全部历史。</p>
             <ul class="bento-list">
-              <li>支持全选批量导出，也可按标题、ID 或导出状态精准筛选</li>
-              <li>增量刷新机制：重复导出时自动跳过已导出且未变化的对话</li>
-              <li>完整保留代码块、表格、LaTeX 数学公式、生成图片及可访问附件</li>
+              <li>统一目录合流在线历史与原始 Google Takeout ZIP（无需手动解压）</li>
+              <li>已同步到本地的记录不会因后续网页端扫不到而被静默删除</li>
+              <li>增量「跳过已导出」机制，500+ 篇大型对话库几秒即可完成刷新</li>
             </ul>
-            <a class="bento-link" href="/zh/export-all-gemini-chats">阅读批量全量导出指南 →</a>
+            <a class="bento-link" href="/zh/import-google-takeout-gemini">查看 Takeout + 同步合流详细教程 →</a>
           </article>
 
           <!-- Highlight 2: Background Downloads -->
@@ -284,41 +300,41 @@
             <p>在工作台勾选对话、选择<strong>浏览器下载</strong>或授权的<strong>本地文件夹</strong>后点击导出。Chrome 会在后台接管下载交付，多篇对话与附件自动打包为一个整洁的 ZIP，期间你可以继续浏览其他页面。</p>
             <ul class="bento-list">
               <li>批量导出自动打包为单一 ZIP，保持文档与附件的相对路径</li>
-              <li>支持直写本地授权文件夹，适合大规模归档免解压直接查阅</li>
-              <li>逐篇记录已完成、有更新、失败状态，支持失败项一键重试</li>
+              <li>本地目录直写模式避免大批量在内存中打包大 ZIP 的内存瓶颈</li>
+              <li>逐篇追踪已完成、有更新、失败与 404 过期附件报告，支持一键重试</li>
             </ul>
             <p class="bento-note"><strong>版本说明（v2.1.1）：</strong>当前下载需由你手动发起；完全无人值守的「自动备份」功能本版本暂未开放，计划在后续版本中提供。</p>
             <a class="bento-link" href="/zh/automatic-gemini-chat-backup">了解后台下载与归档更新 →</a>
           </article>
 
-          <!-- Highlight 3: Google Takeout Merge -->
+          <!-- Highlight 3: Local Typst PDF & Native Word Math -->
           <article class="bento-card">
             <div class="bento-top">
-              <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div>
+              <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
             </div>
-            <h3>Google Takeout 原始包导入</h3>
-            <p>无需手动解压，直接导入 Google Takeout 官方 ZIP，把原始归档转换成排版整洁的 PDF、Word、Markdown、HTML 或 JSON。</p>
-            <a class="bento-link" href="/zh/import-google-takeout-gemini">查看 Takeout 导入指南 →</a>
+            <h3>内置字体本地 PDF &amp; 原生 Word 公式</h3>
+            <p>PDF 由内置 Typst WASM 搭配离线字体在本机编译，不截断公式、不上传云端；Word (.docx) 自动将 LaTeX 转为原生可编辑 OMML 公式。</p>
+            <a class="bento-link" href="/zh/export-gemini-chat-formats">对比五种格式差异 →</a>
           </article>
 
-          <!-- Highlight 4: Local Folder + Resume -->
+          <!-- Highlight 4: Obsidian / Local Folder Direct Write -->
           <article class="bento-card">
             <div class="bento-top">
               <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg></div>
             </div>
-            <h3>本地目录直写与断点重试</h3>
-            <p>授权硬盘上的任意文件夹直接写入文件，非常适合直接对接 Obsidian 笔记库、Git 仓库，或对大批量任务只重试失败项。</p>
-            <a class="bento-link" href="/zh/features#history">了解工作台管理能力 →</a>
+            <h3>直写 Obsidian 笔记库与本地目录</h3>
+            <p>授权硬盘目录直接落盘带 YAML Frontmatter 的纯净 Markdown 与相对路径 <code>assets/</code> 附件，无缝接入 Obsidian、Logseq 与 Git 仓库。</p>
+            <a class="bento-link" href="/zh/export-all-gemini-chats">阅读批量导出指南 →</a>
           </article>
 
-          <!-- Highlight 5: Quick Popup & Themes -->
+          <!-- Highlight 5: Quick Popup, Multi-Account & Bilingual -->
           <article class="bento-card">
             <div class="bento-top">
               <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
             </div>
-            <h3>一键快捷导出 &amp; 双语主题</h3>
-            <p>只想保存眼前这一篇？点开浏览器右上角弹窗即可一键导出当前对话。内置中英双语界面以及浅色 / 深色主题切换。</p>
-            <a class="bento-link" href="/zh/features">浏览全部功能清单 →</a>
+            <h3>一键快捷弹窗 &amp; 多账号隔离</h3>
+            <p>点开浏览器图标即可一键导出当前对话；工作台按 Google 账号隔离目录，支持中英双语界面与浅色 / 深色主题自由切换。</p>
+            <a class="bento-link" href="#use-cases">在下方预览五种格式 →</a>
           </article>
         </div>
       </div>
@@ -658,6 +674,36 @@ $$E_{\text{day}} = P_{\text{rated}} \times H_{\text{sun}} \times \eta$$
             <summary>卸载扩展或清理 Chrome 缓存后，我已经导出的文件会丢失吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
             <div class="faq-answer">
               <p>不会。已经保存到「下载」目录或本地文件夹的文档就是普通的硬盘文件，卸载扩展绝不会删除它们。但清理 Chrome 扩展存储会清空工作台内部的同步目录索引，因此在重置 Chrome 配置前请确保已完成导出。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="history">
+            <summary>为什么 Gemini Exporter 能管理超过 Gemini 网页侧边栏显示上限的对话？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>Gemini 网页端侧边栏只会展示有限数量的近期对话。Gemini Exporter 采用<strong>复合数据源</strong>设计：将在线<strong>同步会话</strong>、手动导入的官方 <strong>Google Takeout ZIP</strong> 以及本地持久化目录统一合流到同一个工作台中。</p>
+              <p>只要先从 Google Takeout 导出原始 ZIP 并加载到工作台，那些已经超出网页侧边栏显示上限的早期对话就会重新变得可搜索、可筛选、可批量导出。<a href="/zh/import-google-takeout-gemini">跟着手把手 Takeout + 同步合流教程操作</a>。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="formats">
+            <summary>怎么把 Gemini 对话直接导出到 Obsidian、Notion 或 Logseq？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>在工作台选择 <strong>Markdown (.md)</strong> 与<strong>保存到本地文件夹</strong>，并授权你的 Obsidian 笔记库目录。每篇对话都会带着规范的 YAML Frontmatter、LaTeX 公式、GFM 表格、围栏代码块以及 <code>assets/</code> 相对路径图片直接落盘。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="formats">
+            <summary>本地 PDF 导出如何避免浏览器打印截断公式？需要读取系统字体吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>不同于截图或调用 Chrome 打印弹窗（经常截断长表格和数学公式），Gemini Exporter 内置了 <strong>Typst WASM</strong> 排版引擎与<strong>离线打包字体</strong>，在本机直接编译矢量 PDF，无需申请系统字体权限，也绝不上传云端转换。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-category="history">
+            <summary>如果有 500+ 篇对话，或者某篇对话后来在 Gemini 网页端被删了怎么办？<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-answer">
+              <p>已同步到本地目录的记录不会因为后续在线扫描没找到而被自动删除；如果导出时 Gemini 返回源端已删除，只要本机保留有正文快照，依然可以完成导出（并标注为从本地导出）。</p>
+              <p>对于 500+ 篇的超大型对话库，推荐使用<strong>保存到本地文件夹</strong>替代内存打包大 ZIP，并开启<strong>跳过已导出</strong>实现秒级增量更新。</p>
             </div>
           </details>
 

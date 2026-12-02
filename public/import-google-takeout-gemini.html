@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Turn a Google Takeout Gemini ZIP into individual readable conversation files. Import the original archive locally and export Markdown, PDF, Word, HTML or JSON with Gemini Exporter.">
+  <meta name="description" content="Step-by-step tutorial: export your Gemini Apps Activity ZIP from Google Takeout, import it locally into Gemini Exporter, and merge with Sync All to manage and export chats beyond Gemini's web sidebar limit.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://otlfrosta.com/import-google-takeout-gemini">
   <link rel="icon" href="/assets/icon.png" type="image/png" sizes="128x128">
@@ -14,12 +14,12 @@
   <script src="/utm.js?v=2" defer></script>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Gemini Exporter">
-  <meta property="og:title" content="Import Gemini Google Takeout ZIP — Export Readable Chats">
-  <meta property="og:description" content="Turn a Google Takeout Gemini ZIP into individual readable conversation files. Import the original archive locally and export Markdown, PDF, Word, HTML or JSON with Gemini Exporter.">
+  <meta property="og:title" content="How to Import Google Takeout Gemini ZIP &amp; Manage Chats Beyond the Web UI Limit">
+  <meta property="og:description" content="Step-by-step tutorial: export your Gemini Apps Activity ZIP from Google Takeout, import it locally into Gemini Exporter, and merge with Sync All to manage and export chats beyond Gemini's web sidebar limit.">
   <meta property="og:url" content="https://otlfrosta.com/import-google-takeout-gemini">
   <meta property="og:image" content="https://otlfrosta.com/demo/workbench.png">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Import Gemini Google Takeout ZIP — Export Readable Chats | Gemini Exporter</title>
+  <title>How to Import Google Takeout Gemini ZIP &amp; Bypass the Web Sidebar Limit | Gemini Exporter</title>
   <link rel="stylesheet" href="/product.css?v=2">
   <link rel="stylesheet" href="/analytics.css?v=20261126-light">
   <script defer src="/analytics.js?v=1"></script>
@@ -29,6 +29,36 @@
   <link rel="alternate" hreflang="x-default" href="https://otlfrosta.com/import-google-takeout-gemini">
   <link rel="stylesheet" href="/navigation.css">
   <script src="/language.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to import a Google Takeout Gemini ZIP and manage chats beyond the web sidebar limit",
+    "description": "Export Gemini Apps Activity from Google Takeout as a ZIP, import it locally into the Gemini Exporter Workbench without extracting, and run Sync All to build a unified composite archive.",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Request Gemini Apps Activity from Google Takeout",
+        "text": "Open takeout.google.com/settings/takeout/custom/gemini, click Next step, keep delivery as email download link and file type as .zip, then create and download the export."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Select the matching Google account in the Workbench",
+        "text": "Open the Gemini Exporter Workbench in Chrome and verify that the same Google account is selected."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Import the original ZIP without extracting",
+        "text": "Click Import Takeout ZIP in the Workbench and select the downloaded .zip file directly. All parsing happens locally in your browser."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Run Sync All to merge and upgrade titles, then export",
+        "text": "Click Sync All to merge online history with imported Takeout records, then select chats and click Export selected to save PDF, Word, Markdown, HTML, or JSON."
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="guide-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,12 +76,12 @@
     </div>
   </header>
   <main id="main">
-    <nav class="guide-breadcrumbs wrap" aria-label="Breadcrumb"><a href="/">Gemini Exporter</a><span aria-hidden="true">/</span><a href="/#use-cases">Guides</a><span aria-hidden="true">/</span><span aria-current="page">GOOGLE TAKEOUT IMPORT</span></nav>
+    <nav class="guide-breadcrumbs wrap" aria-label="Breadcrumb"><a href="/">Gemini Exporter</a><span aria-hidden="true">/</span><a href="/guides">Guides</a><span aria-hidden="true">/</span><span aria-current="page">GOOGLE TAKEOUT &amp; COMPOSITE ARCHIVE</span></nav>
     <section class="guide-hero wrap" aria-labelledby="guide-title">
       <div>
-        <p class="guide-eyebrow">GOOGLE TAKEOUT IMPORT</p>
-        <h1 id="guide-title">Import a Google Takeout Gemini ZIP into readable chats</h1>
-        <p class="guide-lead">Downloaded your Gemini history through Google Takeout, but the archive is hard to read? Gemini Exporter can import the original ZIP and turn supported conversations into individual files.</p>
+        <p class="guide-eyebrow">COMPOSITE DATA SOURCE TUTORIAL</p>
+        <h1 id="guide-title">Import Google Takeout ZIP &amp; manage chats beyond Gemini's web sidebar limit</h1>
+        <p class="guide-lead">Gemini's web sidebar only displays a limited window of recent conversations. By exporting a Google Takeout ZIP and loading it locally into Gemini Exporter, you can combine Takeout history with live <strong>Sync All</strong> scans to search, manage, and export your full archive.</p>
         <p class="guide-caption">Free and open source. Your conversation exports are processed in Chrome and saved to your own device.</p>
         <div class="guide-actions">
           <a data-store-cta class="button button-primary" href="https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf?utm_source=otlfrosta.com&amp;utm_medium=website&amp;utm_campaign=import_google_takeout_gemini" target="_blank" rel="noopener noreferrer">Add to Chrome <span aria-hidden="true">↗</span></a>
@@ -77,18 +107,18 @@
         <p>Use your own original Google Takeout archive. There is no need to unzip or manually parse its internal files.</p>
       </div>
       <ol class="guide-steps">
-        <li><span class="guide-step-number">STEP 01</span><h3>Get the official Gemini archive</h3><p>Visit <a href="https://takeout.google.com/settings/takeout/custom/gemini" target="_blank" rel="noopener noreferrer">Google Takeout</a> and download the archive for your Gemini history.</p></li>
-          <li><span class="guide-step-number">STEP 02</span><h3>Open the Workbench</h3><p>Install Gemini Exporter, open its Workbench and select the <strong>matching Gemini account</strong> as the import destination.</p></li>
-          <li><span class="guide-step-number">STEP 03</span><h3>Import the original ZIP</h3><p>Choose the Workbench import action and select the ZIP you downloaded. <strong>Do not extract it first.</strong> The extension reads the supported Takeout structure locally.</p></li>
-          <li><span class="guide-step-number">STEP 04</span><h3>Select chats and export files</h3><p>Find the imported conversations in your local catalog, select what you need, choose PDF, Word, Markdown, HTML or JSON, and click <strong>Export selected</strong>.</p></li>
+        <li><span class="guide-step-number">STEP 01</span><h3>Export Gemini Apps Activity from Google Takeout</h3><p>Open the direct <a href="https://takeout.google.com/settings/takeout/custom/gemini" target="_blank" rel="noopener noreferrer">Google Takeout Gemini link</a> (it pre-selects only <strong>Gemini Apps</strong>). Click <strong>Next step</strong>, keep delivery as <strong>Send download link via email</strong> and file type as <strong>.zip</strong> (pick a larger split size such as 10 GB if you have a big history), then click <strong>Create export</strong> and download the ZIP once Google emails you.</p></li>
+          <li><span class="guide-step-number">STEP 02</span><h3>Open Workbench &amp; select the matching account</h3><p>Install Gemini Exporter, open the <strong>Workbench</strong> in Chrome, and make sure the <strong>same Google account</strong> is selected so multiple accounts never mix.</p></li>
+          <li><span class="guide-step-number">STEP 03</span><h3>Load the original ZIP locally (do not unzip)</h3><p>Click <strong>Import Takeout ZIP</strong> in the Workbench and choose the downloaded <code>.zip</code> file directly. <strong>Do not extract it first.</strong> Gemini Exporter parses the archive 100% locally in your browser and adds older conversations — including chats beyond the web sidebar limit — into your catalog.</p></li>
+          <li><span class="guide-step-number">STEP 04</span><h3>Run Sync All to merge &amp; upgrade titles, then export</h3><p>Click <strong>Sync All</strong> to combine live online chats with your Takeout records into one unified <strong>composite catalog</strong> (online metadata automatically upgrades derived Takeout titles where available). Search or select any chats, choose PDF, Word, Markdown, HTML, or JSON, and click <strong>Export selected</strong>.</p></li>
       </ol>
     </section>
 
     <section class="guide-section guide-section-visual wrap" aria-labelledby="details-title">
       <div>
-        <p class="kicker">KNOW WHAT YOU'RE SAVING</p>
-        <h2 id="details-title">When should you use Takeout instead of Sync All?</h2>
-        <div class="guide-copy"><p>Online scanning is useful when your signed-in Gemini account exposes its conversations normally. A Takeout archive is useful when the web list does not show all older conversations, when you want to work from an official data export, or when the site is rate-limited.</p><p>Takeout import supplements the online scan; it does not change or delete your source account. The extension processes the archive on your device and helps turn its supported conversation data into human-readable documents.</p></div>
+        <p class="kicker">WHY COMPOSITE DATA SOURCES MATTER</p>
+        <h2 id="details-title">How Takeout + Sync All beats Gemini's web sidebar limit</h2>
+        <div class="guide-copy"><p>Gemini's web interface only shows a limited slice of recent chats in the left sidebar. Relying solely on online scrolling or scanning leaves older conversations hidden once your history grows.</p><p>By combining <strong>Google Takeout ZIP</strong> (historical breadth) with <strong>Sync All</strong> (fresh online conversations and authoritative titles) and <strong>persistent local snapshots</strong>, Gemini Exporter gives you a single searchable library that grows beyond what the web UI can display — processed 100% locally on your device without modifying your Google account.</p></div>
       </div>
       <figure class="guide-visual"><img src="/demo/workbench.png" width="1280" height="800" loading="lazy" decoding="async" alt="Gemini Exporter Workbench where imported conversations can be selected and exported"><figcaption>Imported conversations use the same selection and export workflow in the Workbench.</figcaption></figure>
     </section>
