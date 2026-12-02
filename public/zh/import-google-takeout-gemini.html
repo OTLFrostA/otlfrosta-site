@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="在本地导入 Google Takeout 的 Gemini 原始 ZIP，将对话分别保存为 Markdown、PDF、Word、HTML 或 JSON。">
+  <meta name="description" content="手把手教程：从 Google Takeout 导出 Gemini 原始 ZIP，无需解压直接本地导入 Gemini Exporter 并与「同步会话」合流，突破 Gemini 网页侧边栏显示上限。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://otlfrosta.com/zh/import-google-takeout-gemini">
   <link rel="icon" href="/assets/icon.png" type="image/png" sizes="128x128">
@@ -14,12 +14,12 @@
   <script src="/utm.js?v=2" defer></script>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Gemini Exporter">
-  <meta property="og:title" content="导入 Gemini 的 Google Takeout ZIP，生成可阅读的对话文件">
-  <meta property="og:description" content="在本地导入 Google Takeout 的 Gemini 原始 ZIP，将对话分别保存为 Markdown、PDF、Word、HTML 或 JSON。">
+  <meta property="og:title" content="导入 Google Takeout 原始 ZIP：突破 Gemini 网页端显示上限的完整教程">
+  <meta property="og:description" content="手把手教程：从 Google Takeout 导出 Gemini 原始 ZIP，无需解压直接本地导入 Gemini Exporter 并与「同步会话」合流，突破 Gemini 网页侧边栏显示上限。">
   <meta property="og:url" content="https://otlfrosta.com/zh/import-google-takeout-gemini">
   <meta property="og:image" content="https://otlfrosta.com/demo/workbench.png">
   <meta name="twitter:card" content="summary_large_image">
-  <title>导入 Google Takeout 对话归档 | Gemini Exporter</title>
+  <title>导入 Google Takeout 突破 Gemini 网页上限教程 | Gemini Exporter</title>
   <link rel="stylesheet" href="/product.css?v=2">
   <link rel="stylesheet" href="/analytics.css?v=20261126-light">
   <script defer src="/analytics.js?v=1"></script>
@@ -29,6 +29,36 @@
   <link rel="alternate" hreflang="x-default" href="https://otlfrosta.com/import-google-takeout-gemini">
   <link rel="stylesheet" href="/navigation.css">
   <script src="/language.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "如何导入 Google Takeout 原始 ZIP 并突破 Gemini 网页侧边栏显示上限",
+    "description": "从 Google Takeout 导出 Gemini 应用活动压缩包，无需解压直接导入 Gemini Exporter 工作台，再通过「同步会话」合流在线记录，构建超网页上限的复合本地对话库。",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "在 Google Takeout 申请导出 Gemini 应用活动",
+        "text": "打开 takeout.google.com/settings/takeout/custom/gemini，点击下一步，保持通过电子邮件发送下载链接与 .zip 格式，创建导出并下载压缩包。"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "在工作台确认对应的 Google 账号",
+        "text": "打开 Chrome 中的 Gemini Exporter 工作台，确认已切换到与压缩包一致的 Google 账号。"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "直接导入原始 ZIP（无需解压）",
+        "text": "在工作台点击导入 Takeout ZIP 并选择下载好的 .zip 文件，所有解析均在浏览器本地完成。"
+      },
+      {
+        "@type": "HowToStep",
+        "name": "点击同步会话完成合流与标题升级，再批量导出",
+        "text": "点击「同步会话」将在线对话与 Takeout 历史合并为统一复合目录，筛选勾选后即可导出为 PDF、Word、Markdown、HTML 或 JSON。"
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="guide-page">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -46,12 +76,12 @@
     </div>
   </header>
   <main id="main">
-    <nav class="guide-breadcrumbs wrap" aria-label="当前位置"><a href="/zh/">Gemini Exporter</a><span aria-hidden="true">/</span><a href="/zh/#use-cases">使用指南</a><span aria-hidden="true">/</span><span aria-current="page">导入 Google Takeout</span></nav>
+    <nav class="guide-breadcrumbs wrap" aria-label="当前位置"><a href="/zh/">Gemini Exporter</a><span aria-hidden="true">/</span><a href="/zh/guides">使用指南</a><span aria-hidden="true">/</span><span aria-current="page">Takeout 复合数据源教程</span></nav>
     <section class="guide-hero wrap" aria-labelledby="guide-title">
       <div>
-        <p class="guide-eyebrow">导入 Google Takeout</p>
-        <h1 id="guide-title">将 Google Takeout 中的 Gemini ZIP 转为可阅读的对话</h1>
-        <p class="guide-lead">从 Google Takeout 下载了历史记录，却不方便阅读？将原始 ZIP 导入 Gemini Exporter，就能把支持的对话分别保存成文档。</p>
+        <p class="guide-eyebrow">复合数据源教程</p>
+        <h1 id="guide-title">导入 Google Takeout ZIP，管理超过 Gemini 网页上限的全部对话</h1>
+        <p class="guide-lead">Gemini 网页端侧边栏只会展示有限数量的近期对话。只需先从 Google Takeout 导出原始 ZIP 并加载到工作台，再结合<strong>同步会话</strong>合流，就能在本地搜索、管理并导出远超 Web UI 上限的完整历史。</p>
         <p class="guide-caption">免费开源。对话在 Chrome 内处理，导出文件保存在你的设备上。</p>
         <div class="guide-actions">
           <a data-store-cta class="button button-primary" href="https://chromewebstore.google.com/detail/ldpbiafkgjlaooeplkiooljccpalpkgf?utm_source=otlfrosta.com&amp;utm_medium=website&amp;utm_campaign=import_google_takeout_gemini" target="_blank" rel="noopener noreferrer">添加至 Chrome <span aria-hidden="true">↗</span></a>
@@ -77,18 +107,18 @@
         <p>请使用自己的 Google Takeout 原始归档，无需解压或手动解析内部文件。</p>
       </div>
       <ol class="guide-steps">
-        <li><span class="guide-step-number">第一步</span><h3>获取 Google 官方归档</h3><p>前往 <a href="https://takeout.google.com/settings/takeout/custom/gemini" target="_blank" rel="noopener noreferrer">Google Takeout</a> 下载包含 Gemini 历史的归档。</p></li>
-          <li><span class="guide-step-number">第二步</span><h3>打开工作台</h3><p>安装 Gemini Exporter 并打开工作台，选择 <strong>对应的 Gemini 账号</strong> 作为导入目标。</p></li>
-          <li><span class="guide-step-number">第三步</span><h3>导入原始 ZIP</h3><p>在工作台中选择导入，打开下载的 ZIP 文件。 <strong>无需提前解压。</strong> 扩展会在本地读取支持的 Takeout 数据。</p></li>
-          <li><span class="guide-step-number">第四步</span><h3>勾选对话并导出</h3><p>在目录中找到导入的对话，勾选所需内容，选择 PDF、Word、Markdown、HTML 或 JSON，然后点击 <strong>导出选中</strong>。</p></li>
+        <li><span class="guide-step-number">第一步</span><h3>从 Google Takeout 申请 Gemini 压缩包</h3><p>打开直达链接 <a href="https://takeout.google.com/settings/takeout/custom/gemini" target="_blank" rel="noopener noreferrer">Google Takeout（已预选 Gemini 应用）</a>，点击<strong>下一步</strong>，保持「通过电子邮件发送下载链接」和 <strong>.zip</strong> 文件类型（历史记录很多时可把分卷大小调大至 10 GB 以减少分包），点击<strong>创建导出</strong>，收到邮件后下载 ZIP 到本机。</p></li>
+          <li><span class="guide-step-number">第二步</span><h3>打开工作台并核对 Google 账号</h3><p>安装 Gemini Exporter 并打开<strong>工作台</strong>，先确认顶部选中的是与该压缩包一致的 <strong>Google 账号</strong>，避免不同账号的历史混在一起。</p></li>
+          <li><span class="guide-step-number">第三步</span><h3>直接导入原始 ZIP（无需解压）</h3><p>在工作台点击<strong>导入 Takeout ZIP</strong> 并直接选择刚下载的 <code>.zip</code> 文件。<strong>不需要手动解压。</strong>扩展会在你的浏览器本机解析归档，把超出 Gemini 网页侧边栏上限的旧对话全部加入本地目录。</p></li>
+          <li><span class="guide-step-number">第四步</span><h3>点击「同步会话」合流与升级标题，再批量导出</h3><p>再点击一次<strong>同步会话</strong>，将在线最新对话与 Takeout 历史合并为统一的<strong>复合数据源目录</strong>（同时用在线元数据自动升级 Takeout 临时标题）。随后即可按关键词搜索或全选，导出为 PDF、Word、Markdown、HTML 或 JSON。</p></li>
       </ol>
     </section>
 
     <section class="guide-section guide-section-visual wrap" aria-labelledby="details-title">
       <div>
-        <p class="kicker">导出内容</p>
-        <h2 id="details-title">什么时候适合使用 Takeout？</h2>
-        <div class="guide-copy"><p>在线同步适用于已登录账号能正常显示历史的情况。当网页没有列出部分旧对话、访问受到限流，或者你想使用 Google 官方数据导出时，可以导入 Takeout。</p><p>Takeout 用于补充在线同步。导入不会修改或删除来源账号中的内容，归档在本地处理，支持的对话可以转换为便于阅读的文档。</p></div>
+        <p class="kicker">复合数据源原理</p>
+        <h2 id="details-title">为什么 Takeout + 同步会话能突破网页端显示上限？</h2>
+        <div class="guide-copy"><p>Gemini 网页侧边栏只列出有限数量的近期会话。如果仅依赖网页滚动或在线拉取，对话一多，较早期的讨论就会从视野里消失。</p><p>通过将 <strong>Google Takeout 原始 ZIP</strong>（覆盖更早历史）、<strong>同步会话</strong>（补全最新对话并升级权威标题）与<strong>本地持久化快照</strong>三源合流，Gemini Exporter 让你在本地拥有一个远超 Web UI 显示上限的完整可搜索对话库 —— 全程在浏览器内完成，不修改也不删除原账号数据。</p></div>
       </div>
       <figure class="guide-visual"><img src="/demo/workbench.png" width="1280" height="800" loading="lazy" decoding="async" alt="在 Gemini Exporter 工作台中勾选和导出已导入的对话"><figcaption>导入后的对话和在线同步的对话一样，可以在工作台勾选并导出。</figcaption></figure>
     </section>
